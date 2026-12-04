@@ -53,10 +53,10 @@ const keyLocation = `${ORIGIN}/${keyFile}`;
 const { pages } = JSON.parse(readFileSync("lib/pages.json", "utf8"));
 const urlFor = (path) => (path === "/" ? ORIGIN : `${ORIGIN}${path}`);
 
-function hasCommit(sha) {
+function hasCommit(sha, timeoutMs) {
   if (!sha || /^0+$/.test(sha)) return false;
   try {
-    git("cat-file", "-e", `${sha}^{commit}`);
+    gitWithin(timeoutMs, "cat-file", "-e", `${sha}^{commit}`);
     return true;
   } catch {
     return false;
@@ -88,12 +88,18 @@ const sitemapLocs = (xml) =>
   [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 
 /** True when `sha` is `live` or one of its ancestors (fetching `live` if needed). */
-function deployedAtOrAfter(sha, live, timeoutMs) {
+/** `left()` returns the remaining budget in ms; every git call is bounded by it. */
+function deployedAtOrAfter(sha, live, left) {
   if (!/^[0-9a-f]{40}$/.test(live)) return false;
   if (live === sha) return true;
+  const budget = () => {
+    const ms = left();
+    if (ms <= 0) throw new Error("out of time");
+    return ms;
+  };
   try {
-    if (!hasCommit(live)) gitWithin(Math.max(1, timeoutMs), "fetch", "--quiet", "origin", live);
-    git("merge-base", "--is-ancestor", sha, live);
+    if (!hasCommit(live, budget())) gitWithin(budget(), "fetch", "--quiet", "origin", live);
+    gitWithin(budget(), "merge-base", "--is-ancestor", sha, live);
     return true;
   } catch {
     return false;
@@ -105,26 +111,28 @@ function deployedAtOrAfter(sha, live, timeoutMs) {
 // deploy and ship both changes together). The key file must also serve the key.
 async function waitUntilLive(sha) {
   const deadline = Date.now() + WAIT_TIMEOUT_MS;
-  // Every request, git fetch and sleep is capped by the time left, so the deadline holds.
+  // Every request, git call and sleep is capped by the time left, and nothing new
+  // starts once the budget is spent, so the deadline holds.
   const left = () => Math.min(FETCH_TIMEOUT_MS, deadline - Date.now());
-  const failed = () => ({ status: 0, body: "" });
-  for (;;) {
-    const keyRes = await fetchText(keyLocation, left()).catch(failed);
+  const failed = { status: 0, body: "" };
+  const fetchWithin = async (url) => (left() > 0 ? fetchText(url, left()).catch(() => failed) : failed);
+  let state = "not checked";
+  while (left() > 0) {
+    const keyRes = await fetchWithin(keyLocation);
     const keyOk = keyRes.status === 200 && keyRes.body.trim() === key;
-    const versionRes = await fetchText(`${ORIGIN}/version.txt`, left()).catch(failed);
+    const versionRes = await fetchWithin(`${ORIGIN}/version.txt`);
     const live = versionRes.body.trim();
-    const versionOk = versionRes.status === 200 && deployedAtOrAfter(sha, live, left());
-    const state = `key file ${keyRes.status}${keyOk ? " ok" : ""}, version.txt ${versionRes.status} ${live.slice(0, 12) || "-"}`;
-    if (Date.now() >= deadline) {
-      throw new Error(`Deploy of ${sha.slice(0, 12)} not live after ${WAIT_TIMEOUT_MS / 60000} min (${state})`);
-    }
-    if (keyOk && versionOk) {
+    const versionOk = versionRes.status === 200 && left() > 0 && deployedAtOrAfter(sha, live, left);
+    state = `key file ${keyRes.status}${keyOk ? " ok" : ""}, version.txt ${versionRes.status} ${live.slice(0, 12) || "-"}`;
+    if (keyOk && versionOk && Date.now() < deadline) {
       console.log(`Live deploy is ${live}.`);
       return;
     }
+    if (left() <= 0) break;
     console.log(`Waiting for deploy of ${sha.slice(0, 12)} (${state})...`);
     await new Promise((r) => setTimeout(r, Math.max(0, Math.min(WAIT_INTERVAL_MS, deadline - Date.now()))));
   }
+  throw new Error(`Deploy of ${sha.slice(0, 12)} not live after ${WAIT_TIMEOUT_MS / 60000} min (${state})`);
 }
 
 if (!full && !hasCommit(base)) {
