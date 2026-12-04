@@ -1,0 +1,48 @@
+name: IndexNow
+
+# Tells Bing, Yandex and other IndexNow engines about new or changed pages once the
+# Cloudflare Pages deploy from the same push is live. Run it manually with
+# "full" to submit every URL in the sitemap.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Submit every URL in the sitemap
+        type: boolean
+        default: true
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Submit changed URLs
+        if: github.event_name == 'push'
+        run: node scripts/indexnow.mjs --base "$BEFORE" --head "$GITHUB_SHA"
+        env:
+          BEFORE: ${{ github.event.before }}
+
+      - name: Submit full sitemap
+        if: github.event_name == 'workflow_dispatch' && inputs.full
+        run: node scripts/indexnow.mjs --full
+
+      - name: Submit URLs changed by the last commit
+        if: github.event_name == 'workflow_dispatch' && !inputs.full
+        run: node scripts/indexnow.mjs --base "$GITHUB_SHA~1" --head "$GITHUB_SHA"
