@@ -1,7 +1,8 @@
 name: IndexNow
 
 # Tells Bing, Yandex and other IndexNow engines about new or changed pages once the
-# Cloudflare Pages deploy from the same push is live. Run it manually with
+# Cloudflare Pages deploy from the same push is live (out/version.txt names that
+# commit or a later one; the script waits up to 25 min, longer than a deploy can run). Run it manually with
 # "full" to submit every URL in the sitemap.
 on:
   push:
@@ -23,7 +24,7 @@ permissions:
 jobs:
   submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:

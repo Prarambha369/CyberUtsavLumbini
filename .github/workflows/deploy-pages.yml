@@ -31,6 +31,9 @@ jobs:
 
       - run: npm run build
 
+      # Lets the IndexNow workflow tell when this commit's deploy is live.
+      - run: echo "${{ github.sha }}" > out/version.txt
+
       - name: Deploy out/ to Cloudflare Pages
         run: npx --yes wrangler@4 pages deploy out --project-name cyberutsav-lumbini --branch main --commit-hash "${{ github.sha }}" --commit-dirty=true
         env:

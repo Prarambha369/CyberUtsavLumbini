@@ -9,6 +9,8 @@
  *
  * Pages and their source paths live in lib/pages.json (shared with app/sitemap.ts).
  * The key is the 32-hex-char file in public/ that Next copies to the site root.
+ * The deploy workflow writes the deployed commit SHA to /version.txt, which is how
+ * this script knows the deploy it is waiting for is live.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
@@ -16,7 +18,7 @@ import { readFileSync, readdirSync } from "node:fs";
 const HOST = "cyberutsavlumbini.butwalhacks.com";
 const ORIGIN = `https://${HOST}`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
-const WAIT_TIMEOUT_MS = 10 * 60 * 1000;
+const WAIT_TIMEOUT_MS = 25 * 60 * 1000;
 const WAIT_INTERVAL_MS = 15 * 1000;
 
 const args = process.argv.slice(2);
@@ -64,64 +66,55 @@ function changed(sources) {
   }
 }
 
-function lastCommitDate(sources) {
-  try {
-    if (git("rev-parse", "--is-shallow-repository") !== "false") return undefined;
-    return git("log", "-1", "--format=%cI", head, "--", ...sources) || undefined;
-  } catch {
-    return undefined;
-  }
-}
+const FETCH_TIMEOUT_MS = 20 * 1000;
 
 async function fetchText(url) {
   const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}cb=${Date.now()}`, {
     headers: { "cache-control": "no-cache" },
     redirect: "manual",
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   return { status: res.status, body: res.status === 200 ? await res.text() : "" };
 }
 
-/** lastmod of each sitemap <url>, keyed by its page <loc> (image:loc entries are skipped). */
-function sitemapLastmods(xml) {
-  const out = new Map();
-  for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
-    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1].trim();
-    const lastmod = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1].trim();
-    if (loc) out.set(loc, lastmod);
+/** Page <loc>s in a sitemap (image:loc entries inside <url> are skipped). */
+const sitemapLocs = (xml) =>
+  [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+
+/** True when `sha` is `live` or one of its ancestors (fetching `live` if needed). */
+function deployedAtOrAfter(sha, live) {
+  if (!/^[0-9a-f]{40}$/.test(live)) return false;
+  if (live === sha) return true;
+  try {
+    if (!hasCommit(live)) git("fetch", "--quiet", "origin", live);
+    git("merge-base", "--is-ancestor", sha, live);
+    return true;
+  } catch {
+    return false;
   }
-  return out;
 }
 
-// The key file proves the site is up; the sitemap lastmod (at or after the commit we
-// were built from, compared as instants) proves this deploy, or a newer one, is live.
-async function waitUntilLive(expected) {
+// The deploy workflow writes the commit it built to /version.txt. The deploy is live
+// once that file names our commit or a descendant of it (a later push can cancel our
+// deploy and ship both changes together). The key file must also serve the key.
+async function waitUntilLive(sha) {
   const deadline = Date.now() + WAIT_TIMEOUT_MS;
+  const failed = () => ({ status: 0, body: "" });
   for (;;) {
-    const keyRes = await fetchText(keyLocation).catch(() => ({ status: 0, body: "" }));
+    const keyRes = await fetchText(keyLocation).catch(failed);
     const keyOk = keyRes.status === 200 && keyRes.body.trim() === key;
-    let sitemapOk = false;
-    let sitemapXml = "";
-    if (keyOk) {
-      const res = await fetchText(`${ORIGIN}/sitemap.xml`).catch(() => ({ status: 0, body: "" }));
-      sitemapXml = res.body;
-      if (res.status === 200) {
-        const live = sitemapLastmods(sitemapXml);
-        sitemapOk = expected.every(([url, date]) => {
-          if (!live.has(url)) return false;
-          if (!date) return true;
-          const liveDate = live.get(url);
-          return Boolean(liveDate) && Date.parse(liveDate) >= Date.parse(date);
-        });
-      }
+    const versionRes = await fetchText(`${ORIGIN}/version.txt`).catch(failed);
+    const live = versionRes.body.trim();
+    const versionOk = versionRes.status === 200 && deployedAtOrAfter(sha, live);
+    if (keyOk && versionOk) {
+      console.log(`Live deploy is ${live}.`);
+      return;
     }
-    if (keyOk && sitemapOk) return sitemapXml;
+    const state = `key file ${keyRes.status}${keyOk ? " ok" : ""}, version.txt ${versionRes.status} ${live.slice(0, 12) || "-"}`;
     if (Date.now() > deadline) {
-      throw new Error(
-        `Deploy not live after ${WAIT_TIMEOUT_MS / 60000} min (key file ${keyRes.status}, ` +
-          `key ${keyOk ? "ok" : "mismatch"}, sitemap ${sitemapOk ? "ok" : "not updated"})`,
-      );
+      throw new Error(`Deploy of ${sha.slice(0, 12)} not live after ${WAIT_TIMEOUT_MS / 60000} min (${state})`);
     }
-    console.log(`Waiting for deploy (key ${keyOk ? "ok" : keyRes.status}, sitemap ${sitemapOk ? "ok" : "pending"})...`);
+    console.log(`Waiting for deploy of ${sha.slice(0, 12)} (${state})...`);
     await new Promise((r) => setTimeout(r, WAIT_INTERVAL_MS));
   }
 }
@@ -136,15 +129,17 @@ if (targets.length === 0) {
   console.log(`No public page changed between ${base} and ${head}; nothing to submit.`);
   process.exit(0);
 }
-const expected = targets.map((p) => [urlFor(p.path), lastCommitDate(p.sources)]);
 
-let urlList = expected.map(([url]) => url);
+let urlList = targets.map((p) => urlFor(p.path));
 if (dryRun) {
   console.log("Dry run: not waiting for the deploy or POSTing.");
-  console.log("Expected live lastmod:", Object.fromEntries(expected));
 } else {
-  const sitemapXml = await waitUntilLive(expected);
-  if (full) urlList = [...sitemapLastmods(sitemapXml).keys()].filter((u) => u.startsWith(ORIGIN));
+  await waitUntilLive(git("rev-parse", head));
+  if (full) {
+    const sitemap = await fetchText(`${ORIGIN}/sitemap.xml`);
+    if (sitemap.status !== 200) throw new Error(`sitemap.xml returned ${sitemap.status}`);
+    urlList = sitemapLocs(sitemap.body).filter((u) => u.startsWith(ORIGIN));
+  }
 }
 
 const payload = { host: HOST, key, keyLocation, urlList };
@@ -155,6 +150,7 @@ const res = await fetch(ENDPOINT, {
   method: "POST",
   headers: { "content-type": "application/json; charset=utf-8" },
   body: JSON.stringify(payload),
+  signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
 });
 const body = await res.text();
 console.log(`IndexNow responded ${res.status} ${res.statusText}${body ? `: ${body}` : ""}`);
