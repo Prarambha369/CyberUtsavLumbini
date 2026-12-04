@@ -1,11 +1,14 @@
 name: IndexNow
 
-# Tells Bing, Yandex and other IndexNow engines about new or changed pages once the
-# Cloudflare Pages deploy from the same push is live (out/version.txt names that
-# commit or a later one; the script waits up to 25 min, longer than a deploy can run). Run it manually with
-# "full" to submit every URL in the sitemap.
+# Tells Bing, Yandex and other IndexNow engines about new or changed pages. It starts
+# once a push-triggered "Deploy to Cloudflare Pages" run on main has succeeded, diffs
+# that deploy against the previous successful one (so changes from a cancelled,
+# superseded deploy are not lost), then waits until /version.txt shows the deploy is
+# served before submitting. Run it manually with "full" to submit the whole sitemap.
 on:
-  push:
+  workflow_run:
+    workflows: [Deploy to Cloudflare Pages]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -20,25 +23,45 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Submit changed URLs
-        if: github.event_name == 'push'
-        run: node scripts/indexnow.mjs --base "$BEFORE" --head "$GITHUB_SHA"
+      - name: Find the previous successful deploy
+        id: base
+        if: github.event_name == 'workflow_run'
         env:
-          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_ID/runs?branch=main&event=push&status=success&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id < $RUN_ID and .head_sha != \"$HEAD_SHA\")][0].head_sha // \"\"")
+          echo "Previous successful deploy: ${base:-none}"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Submit changed URLs
+        if: github.event_name == 'workflow_run'
+        run: node scripts/indexnow.mjs --base "$BASE" --head "$HEAD_SHA"
+        env:
+          BASE: ${{ steps.base.outputs.sha }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
 
       - name: Submit full sitemap
         if: github.event_name == 'workflow_dispatch' && inputs.full

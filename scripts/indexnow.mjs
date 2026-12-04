@@ -18,7 +18,7 @@ import { readFileSync, readdirSync } from "node:fs";
 const HOST = "cyberutsavlumbini.butwalhacks.com";
 const ORIGIN = `https://${HOST}`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
-const WAIT_TIMEOUT_MS = 25 * 60 * 1000;
+const WAIT_TIMEOUT_MS = 10 * 60 * 1000;
 const WAIT_INTERVAL_MS = 15 * 1000;
 
 const args = process.argv.slice(2);
@@ -33,8 +33,14 @@ let full = flag("--full");
 const base = option("--base");
 const head = option("--head") ?? "HEAD";
 
-const git = (...gitArgs) =>
-  execFileSync("git", gitArgs, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+const git = (...gitArgs) => gitWithin(undefined, ...gitArgs);
+function gitWithin(timeoutMs, ...gitArgs) {
+  return execFileSync("git", gitArgs, {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+    timeout: timeoutMs,
+  }).trim();
+}
 
 const keyFiles = readdirSync("public").filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
 if (keyFiles.length !== 1) {
@@ -68,11 +74,11 @@ function changed(sources) {
 
 const FETCH_TIMEOUT_MS = 20 * 1000;
 
-async function fetchText(url) {
+async function fetchText(url, timeoutMs = FETCH_TIMEOUT_MS) {
   const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}cb=${Date.now()}`, {
     headers: { "cache-control": "no-cache" },
     redirect: "manual",
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    signal: AbortSignal.timeout(Math.max(1, timeoutMs)),
   });
   return { status: res.status, body: res.status === 200 ? await res.text() : "" };
 }
@@ -82,11 +88,11 @@ const sitemapLocs = (xml) =>
   [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 
 /** True when `sha` is `live` or one of its ancestors (fetching `live` if needed). */
-function deployedAtOrAfter(sha, live) {
+function deployedAtOrAfter(sha, live, timeoutMs) {
   if (!/^[0-9a-f]{40}$/.test(live)) return false;
   if (live === sha) return true;
   try {
-    if (!hasCommit(live)) git("fetch", "--quiet", "origin", live);
+    if (!hasCommit(live)) gitWithin(Math.max(1, timeoutMs), "fetch", "--quiet", "origin", live);
     git("merge-base", "--is-ancestor", sha, live);
     return true;
   } catch {
@@ -99,23 +105,25 @@ function deployedAtOrAfter(sha, live) {
 // deploy and ship both changes together). The key file must also serve the key.
 async function waitUntilLive(sha) {
   const deadline = Date.now() + WAIT_TIMEOUT_MS;
+  // Every request, git fetch and sleep is capped by the time left, so the deadline holds.
+  const left = () => Math.min(FETCH_TIMEOUT_MS, deadline - Date.now());
   const failed = () => ({ status: 0, body: "" });
   for (;;) {
-    const keyRes = await fetchText(keyLocation).catch(failed);
+    const keyRes = await fetchText(keyLocation, left()).catch(failed);
     const keyOk = keyRes.status === 200 && keyRes.body.trim() === key;
-    const versionRes = await fetchText(`${ORIGIN}/version.txt`).catch(failed);
+    const versionRes = await fetchText(`${ORIGIN}/version.txt`, left()).catch(failed);
     const live = versionRes.body.trim();
-    const versionOk = versionRes.status === 200 && deployedAtOrAfter(sha, live);
+    const versionOk = versionRes.status === 200 && deployedAtOrAfter(sha, live, left());
+    const state = `key file ${keyRes.status}${keyOk ? " ok" : ""}, version.txt ${versionRes.status} ${live.slice(0, 12) || "-"}`;
+    if (Date.now() >= deadline) {
+      throw new Error(`Deploy of ${sha.slice(0, 12)} not live after ${WAIT_TIMEOUT_MS / 60000} min (${state})`);
+    }
     if (keyOk && versionOk) {
       console.log(`Live deploy is ${live}.`);
       return;
     }
-    const state = `key file ${keyRes.status}${keyOk ? " ok" : ""}, version.txt ${versionRes.status} ${live.slice(0, 12) || "-"}`;
-    if (Date.now() > deadline) {
-      throw new Error(`Deploy of ${sha.slice(0, 12)} not live after ${WAIT_TIMEOUT_MS / 60000} min (${state})`);
-    }
     console.log(`Waiting for deploy of ${sha.slice(0, 12)} (${state})...`);
-    await new Promise((r) => setTimeout(r, WAIT_INTERVAL_MS));
+    await new Promise((r) => setTimeout(r, Math.max(0, Math.min(WAIT_INTERVAL_MS, deadline - Date.now()))));
   }
 }
 
