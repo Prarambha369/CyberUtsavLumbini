@@ -1,0 +1,10 @@
+{
+  "//": "Every public page, and the repo paths whose changes alter it. Used by app/sitemap.ts (lastmod) and scripts/indexnow.mjs (which URLs to submit).",
+  "pages": [
+    {
+      "path": "/",
+      "sources": ["app", "components", "lib", "public"],
+      "images": ["/og-image.png"]
+    }
+  ]
+}

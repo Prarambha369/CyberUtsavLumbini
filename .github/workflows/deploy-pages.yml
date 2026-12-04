@@ -18,6 +18,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history so the sitemap's lastmod is each page's last real change.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -27,6 +30,9 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+
+      # Lets the IndexNow workflow tell when this commit's deploy is live.
+      - run: echo "${{ github.sha }}" > out/version.txt
 
       - name: Deploy out/ to Cloudflare Pages
         run: npx --yes wrangler@4 pages deploy out --project-name cyberutsav-lumbini --branch main --commit-hash "${{ github.sha }}" --commit-dirty=true
