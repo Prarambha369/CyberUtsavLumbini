@@ -1124,15 +1124,6 @@ button {
   color: var(--on-accent-dark);
 }
 
-.city-details-grid .is-tba {
-  color: var(--muted);
-  font-style: italic;
-}
-
-.city-details-grid article:nth-child(even) .is-tba {
-  color: var(--on-accent-dark);
-}
-
 .city-details-grid span {
   display: block;
   color: var(--red-text);
