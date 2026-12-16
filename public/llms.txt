@@ -6,7 +6,7 @@
 - **Event:** CyberUtsav Lumbini (Lumbini Provincial Chapter of CyberUtsav)
 - **Parent series:** CyberUtsav, organized by Tech Gurkha Digital Services (https://cyberutsav.com)
 - **Co-organizer:** ButwalHacks, Butwal's student developer community (https://butwalhacks.com)
-- **Location:** Butwal, Lumbini Province, Nepal — venue is a partner institution, to be announced
+- **Location:** Lumbini World School, Tillottama-13, Madhawaliya, Butwal, Lumbini Province 32903, Nepal
 - **Dates:** January 15–17, 2027 (3 days)
 - **Format:** 3 days on-site — 6-hour build sprint (Day 1), 7-hour sprint (Day 2), judging and award ceremony (Day 3); 13 hours of building in total
 - **Food:** High tea and lunch served all three days
@@ -32,7 +32,7 @@ Yes. There is no registration fee.
 High school students, A-Levels students, and recent graduates, in teams of exactly 3.
 
 ### When is it?
-January 15–17, 2027, in Butwal, Lumbini Province, Nepal. The exact venue (a partner institution) will be announced soon.
+January 15–17, 2027, at Lumbini World School, Tillottama-13, Madhawaliya, Butwal, Lumbini Province, Nepal.
 
 ### How long is it?
 3 days on-site (January 15–17, 2027) with 13 hours of building in total.

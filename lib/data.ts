@@ -21,7 +21,7 @@ export function registerUrl(placement: string) {
 /** Short, answer-first facts. Shown on the page and reused in structured data / llms.txt. */
 export const keyFacts = [
   { label: "What", value: "Free 3-day student hackathon — Lumbini Provincial Chapter of CyberUtsav" },
-  { label: "Where", value: "Butwal, Lumbini Province, Nepal (venue TBA)" },
+  { label: "Where", value: "Lumbini World School, Tillottama-13, Madhawaliya, Butwal, Nepal" },
   { label: "When", value: "January 15–17, 2027 (3 days)" },
   { label: "Who", value: "High school, A-Levels students & recent graduates" },
   { label: "Team", value: "3 members per team" },
@@ -80,7 +80,7 @@ export const hostCityDetails = [
   { label: "Province", value: "Lumbini" },
   { label: "Round", value: "Provincial city qualifier" },
   { label: "Date", value: "Jan 15 – Jan 17, 2027" },
-  { label: "Venue", value: "Partner institution · TBA" },
+  { label: "Venue", value: "Lumbini World School" },
   { label: "Registration", value: "Open now" },
 ];
 
@@ -183,7 +183,7 @@ export const faqs = [
   {
     question: "When and where is CyberUtsav Lumbini?",
     answer:
-      "CyberUtsav Lumbini takes place January 15–17, 2027, in Butwal, Lumbini Province, Nepal, at a partner institution. The exact venue will be announced soon — registered teams are notified first.",
+      "CyberUtsav Lumbini takes place January 15–17, 2027, at Lumbini World School, Tillottama-13, Madhawaliya, Butwal, Lumbini Province, Nepal.",
   },
   {
     question: "How long is the hackathon?",

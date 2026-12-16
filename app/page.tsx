@@ -118,7 +118,7 @@ export default function CyberUtsavLumbini() {
           </div>
           <p className="hero-status">
             <span className="live-dot" aria-hidden="true" />
-            Registration open · Free · Takes 2 min · Venue TBA
+            Registration open · Free · Takes 2 min · Lumbini World School
           </p>
         </div>
 
@@ -131,8 +131,8 @@ export default function CyberUtsavLumbini() {
           <div className="hero-ticket-body">
             <div className="hero-ticket-row">
               <strong>Butwal</strong>
-              <span>Venue &mdash; Lumbini Province</span>
-              <em>TBA</em>
+              <span>Venue &mdash; Lumbini World School</span>
+              <em>Tillottama-13</em>
             </div>
             <div className="hero-ticket-row">
               <strong>3 Days</strong>
@@ -428,15 +428,12 @@ export default function CyberUtsavLumbini() {
             </p>
           </div>
           <div className="city-details-grid">
-            {hostCityDetails.map((detail) => {
-              const isTBD = /TBA|To be announced/.test(detail.value);
-              return (
-                <article key={detail.label}>
-                  <span>{detail.label}</span>
-                  <strong className={isTBD ? "is-tba" : undefined}>{detail.value}</strong>
-                </article>
-              );
-            })}
+            {hostCityDetails.map((detail) => (
+              <article key={detail.label}>
+                <span>{detail.label}</span>
+                <strong>{detail.value}</strong>
+              </article>
+            ))}
           </div>
           <div style={{ marginTop: "48px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "20px" }}>
             <div className="receipt info-card">
@@ -454,7 +451,7 @@ export default function CyberUtsavLumbini() {
             <div className="receipt info-card">
               <h3><Icon name="mapPin" /> Where</h3>
               <p>
-                Butwal, Lumbini Province, Nepal. The venue is a partner institution — details confirmed closer to the event date.
+                Lumbini World School, Tillottama-13, Madhawaliya, Butwal, Lumbini Province 32903, Nepal.
               </p>
             </div>
           </div>
