@@ -38,12 +38,14 @@ const slides = [
   { src: "/Slideshow/winner5.webp", alt: "Three participants holding certificates beside the organizers" },
 ];
 
-/** Opens in a new tab; announces that to screen readers. */
+/** Put inside every link that opens in a new tab, so screen readers announce it. */
+const newTabNote = <span className="sr-only"> (opens in a new tab)</span>;
+
 function RegisterLink({ placement, className, children, style }: { placement: string; className: string; children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <a href={registerUrl(placement)} target="_blank" rel="noopener noreferrer" className={className} style={style}>
       {children}
-      <span className="sr-only"> (opens in a new tab)</span>
+      {newTabNote}
     </a>
   );
 }
@@ -206,7 +208,7 @@ export default function CyberUtsavLumbini() {
                 <ol className="receipt-lines numbered" style={{ listStyle: "none", padding: 0, margin: "34px 0 0" }}>
                   {[
                     { num: "01", text: "Only 150 seats — lock in your team of 3 for Jan 15–17 in Butwal." },
-                    { num: "02", text: "Join the online workshops: hackathon basics, idea building, Git/GitHub and pitching." },
+                    { num: "02", text: "Build for 13 hours over two days, with high tea and lunch served every day." },
                     { num: "03", text: "Win the Butwal round and go straight to the Kathmandu Grand Finale." },
                   ].map((item) => (
                     <li key={item.num}>
@@ -224,7 +226,7 @@ export default function CyberUtsavLumbini() {
               <figure className="past-photos">
                 <Slideshow slides={slides} label="Photos from past CyberUtsav events" />
                 <figcaption>
-                  Photos from past CyberUtsav events. The Butwal round is a selection round: winning teams go straight to Kathmandu.
+                  Photos from past CyberUtsav events. The Butwal round is a selection round, with no prizes of its own.
                 </figcaption>
               </figure>
             </div>
@@ -293,7 +295,7 @@ export default function CyberUtsavLumbini() {
           <div className="route-header">
             <h2 className="poster-title">How It Runs</h2>
             <p>
-              Three phases take teams from first idea to the national stage — the Butwal round sends its winning teams straight to Kathmandu.
+              Three phases take teams from first idea to the national stage.
             </p>
           </div>
           <div className="route-board">
@@ -311,17 +313,25 @@ export default function CyberUtsavLumbini() {
               <article key={t.phase}>
                 <span>{t.phase}</span>
                 <h3>{t.title}</h3>
-                <p>{t.description}</p>
+                <p>
+                  {t.description}
+                  {t.ask && (
+                    <>
+                      {" "}
+                      <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.title)}`} className="inline-link">{t.ask}</a>
+                    </>
+                  )}
+                </p>
               </article>
             ))}
           </div>
 
-          <div className="day-schedule">
+          <div id="timetable" className="day-schedule">
             <div className="day-schedule-head">
               <h3>Butwal round · Day by day</h3>
               <p>
                 Plan the idea, build the prototype, then present the final solution. Times are local (NPT).{" "}
-                <a href="https://cyberutsav.com/schedule" target="_blank" rel="noopener noreferrer" className="inline-link">Official schedule</a>
+                <a href="https://cyberutsav.com/schedule" target="_blank" rel="noopener noreferrer" className="inline-link">Official schedule{newTabNote}</a>
               </p>
             </div>
             <div className="day-schedule-grid">
@@ -354,11 +364,11 @@ export default function CyberUtsavLumbini() {
           </div>
           <div className="section-intro-center">
             <h2 className="poster-title">
-              Backed By <span style={{ color: "var(--purple)" }}>The Best</span>
+              Back <span style={{ color: "var(--purple)" }}>The Builders</span>
             </h2>
             <p>
-              CyberUtsav Lumbini is made possible by organizations and communities
-              that believe in empowering Nepal&apos;s next generation of builders.
+              CyberUtsav Lumbini welcomes organizations and communities that believe
+              in empowering Nepal&apos;s next generation of builders.
             </p>
           </div>
           <div className="sponsor-card">
@@ -386,6 +396,7 @@ export default function CyberUtsavLumbini() {
             </h2>
             <p style={{ fontSize: "17px" }}>
               This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu.
+              No prizes are given at this round.
             </p>
           </div>
         </section>
@@ -401,7 +412,7 @@ export default function CyberUtsavLumbini() {
               One Province.<br /><span style={{ color: "var(--red)" }}>One Host City.</span>
             </h2>
             <p>
-              The entire Lumbini chapter converges in Butwal for a 3-day provincial qualifier where winning teams go straight to the Kathmandu Grand Finale.
+              The entire Lumbini chapter converges in Butwal for one 3-day selection round.
             </p>
           </div>
           <div className="city-details-grid">
@@ -417,12 +428,6 @@ export default function CyberUtsavLumbini() {
               <h3><Icon name="calendar" /> Format</h3>
               <p>
                 A 3-day hackathon, January 15–17, 2027: a 6-hour sprint on Day 1, a 7-hour sprint on Day 2, then judging and results on Day 3. Teams of 3 develop, pitch, and compete for a place at the Grand Finale.
-              </p>
-            </div>
-            <div className="receipt info-card">
-              <h3><Icon name="arrow" /> What&apos;s Next</h3>
-              <p>
-                This is a selection round. Winning teams go straight to the CyberUtsav Grand Finale in Kathmandu.
               </p>
             </div>
             <div className="receipt info-card">
@@ -464,13 +469,13 @@ export default function CyberUtsavLumbini() {
               </p>
               <div className="spotlight-links">
                 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="team-socials-link">
-                  <Icon name="github" /> GitHub
+                  <Icon name="github" /> GitHub{newTabNote}
                 </a>
                 <a href="https://butwalhacks.com" target="_blank" rel="noopener noreferrer" className="team-socials-link">
-                  <svg aria-hidden="true" style={{ width: 14, height: 14 }} fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C6.48 0 2 4.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 0 12 0zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg> Website
+                  <svg aria-hidden="true" style={{ width: 14, height: 14 }} fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C6.48 0 2 4.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 0 12 0zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg> Website{newTabNote}
                 </a>
                 <a href="https://www.linkedin.com/company/butwalhacks" target="_blank" rel="noopener noreferrer" className="team-socials-link">
-                  <svg aria-hidden="true" style={{ width: 14, height: 14 }} fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn
+                  <svg aria-hidden="true" style={{ width: 14, height: 14 }} fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn{newTabNote}
                 </a>
               </div>
             </div>
@@ -543,21 +548,21 @@ export default function CyberUtsavLumbini() {
                     <div>
                       <strong>ButwalHacks</strong>
                       <span>Community &amp; Co-Organizer</span>
-                    </div>
+                    </div>{newTabNote}
                   </a>
                   <a href="https://cyberutsav.com" target="_blank" rel="noopener noreferrer" className="event-link-card">
                     <Image src="/CUlogo.jpg" alt="" width={24} height={24} />
                     <div>
                       <strong>CyberUtsav</strong>
                       <span>Parent Event — National Series</span>
-                    </div>
+                    </div>{newTabNote}
                   </a>
                   <a href="https://github.com/Prarambha369/CyberUtsavLumbini" target="_blank" rel="noopener noreferrer" className="event-link-card">
                     <Icon name="github" className="w-5 h-5" />
                     <div>
                       <strong>GitHub Repo</strong>
                       <span>Open source project code</span>
-                    </div>
+                    </div>{newTabNote}
                   </a>
                 </div>
               </div>
@@ -580,7 +585,10 @@ export default function CyberUtsavLumbini() {
                     <span>{f.question}</span>
                     <Icon name="chevDown" />
                   </summary>
-                  <p>{f.answer}</p>
+                  <p>
+                    {f.answer}
+                    {f.register && <>{" "}<RegisterLink placement="faq" className="inline-link">Open the registration page</RegisterLink></>}
+                  </p>
                 </details>
               ))}
             </div>
@@ -620,7 +628,7 @@ export default function CyberUtsavLumbini() {
         <div>
           <h3>Organizers</h3>
           <p style={{ marginTop: "12px", fontWeight: 750 }}>Tech Gurkha Digital Services</p>
-          <a href="https://butwalhacks.com" target="_blank" rel="noopener noreferrer">ButwalHacks (Co-Organizer)</a>
+          <a href="https://butwalhacks.com" target="_blank" rel="noopener noreferrer">ButwalHacks (Co-Organizer){newTabNote}</a>
         </div>
         <div>
           <h3>Event</h3>
@@ -631,10 +639,9 @@ export default function CyberUtsavLumbini() {
         </div>
         <div>
           <h3>National Series</h3>
-          <a href="https://cyberutsav.com" target="_blank" rel="noopener noreferrer">CyberUtsav (Parent)</a>
-          <a href="https://cyberutsav.com/cities/butwal" target="_blank" rel="noopener noreferrer">Butwal on cyberutsav.com</a>
+          <a href="https://cyberutsav.com" target="_blank" rel="noopener noreferrer">CyberUtsav (Parent){newTabNote}</a>
           <a href="https://github.com/Prarambha369/CyberUtsavLumbini" target="_blank" rel="noopener noreferrer" className="footer-github" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px" }}>
-            <Icon name="github" className="w-5 h-5" /> GitHub
+            <Icon name="github" className="w-5 h-5" /> GitHub{newTabNote}
           </a>
         </div>
         <div className="footer-rights">

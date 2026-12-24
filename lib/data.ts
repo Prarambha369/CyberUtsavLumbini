@@ -90,6 +90,7 @@ export const timeline = [
     phase: "Phase 1",
     title: "Online Workshops",
     description: "Hackathon basics, idea building, Git/GitHub, and pitching.",
+    ask: "Ask for the dates",
   },
   {
     phase: "Phase 2",
@@ -164,6 +165,7 @@ export const faqs = [
     question: "How do I register for CyberUtsav Lumbini?",
     answer:
       "Register online at registration.cyberutsav.com/butwal. It is free and takes less than 2 minutes. Register as a team of 3: one team leader and two members.",
+    register: true,
   },
   {
     question: "Is it free to participate?",
@@ -205,7 +207,7 @@ export const faqs = [
   {
     question: "What do the winners get?",
     answer:
-      "This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu.",
+      "This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round.",
   },
   {
     question: "Is CyberUtsav Lumbini the same as CyberUtsav 3.0?",

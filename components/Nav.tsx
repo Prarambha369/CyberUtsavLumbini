@@ -8,7 +8,7 @@ import { registerUrl } from "@/lib/data";
 const links = [
   { href: "#about", label: "About" },
   { href: "#tracks", label: "Tracks" },
-  { href: "#schedule", label: "Schedule" },
+  { href: "#timetable", label: "Schedule" },
   { href: "#butwal", label: "Butwal Round" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -162,6 +162,7 @@ export default function Nav() {
             className="atlas-button dark"
           >
             Register
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       )}

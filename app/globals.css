@@ -129,6 +129,11 @@ button {
   outline-offset: 2px;
 }
 
+/* Purple does not show on the red banner */
+.register-poster *:focus-visible {
+  outline-color: var(--on-accent);
+}
+
 /* ───────────────────────── Header ───────────────────────── */
 
 .atlas-header {
@@ -1530,6 +1535,11 @@ button {
   letter-spacing: 0.12em;
 }
 
+.footer-github {
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+  font-weight: 750;
+}
+
 .atlas-footer a:not(.footer-github) {
   display: block;
   padding: 9px 0;
@@ -2345,6 +2355,10 @@ button {
     margin-top: 22px;
   }
 
+  .track-posters {
+    row-gap: 28px;
+  }
+
   .track-poster {
     min-height: 0;
     padding: 22px;
@@ -2591,7 +2605,7 @@ button {
   display: inline;
   color: var(--red-text);
   font-weight: 400;
-  animation: blink 1s step-end infinite;
+  animation: blink 1s step-end 5;
   margin-left: 4px;
 }
 
@@ -2907,6 +2921,11 @@ button {
 }
 
 @media (max-width: 980px) {
+  /* Keep keyboard focus clear of the bar */
+  html {
+    scroll-padding-bottom: 96px;
+  }
+
   .sticky-cta {
     position: fixed;
     left: 12px;
