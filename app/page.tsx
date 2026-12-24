@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import ScrollReveal from "@/components/ScrollReveal";
 import Slideshow from "@/components/Slideshow";
 import StickyCta from "@/components/StickyCta";
-import { tracks, hostCityDetails, timeline, steps, prizes, faqs, team, keyFacts, dailySchedule, registerUrl, CONTACT_EMAIL, SITE_URL, EVENT_DATES } from "@/lib/data";
+import { tracks, hostCityDetails, timeline, steps, faqs, team, keyFacts, dailySchedule, registerUrl, CONTACT_EMAIL, GITHUB_URL, SITE_URL, EVENT_DATES } from "@/lib/data";
 
 /* ─── SVG Icon helper ─── */
 function Icon({ name, className = "w-6 h-6", style }: { name: string; className?: string; style?: React.CSSProperties }) {
@@ -21,7 +21,6 @@ function Icon({ name, className = "w-6 h-6", style }: { name: string; className?
     check: <svg className={className} style={s} {...a} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>,
     chevDown: <svg className={className} style={s} {...a} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>,
     mapPin: <svg className={className} style={s} {...a} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
-    trophy: <svg className={className} style={s} {...a} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>,
     bolt: <svg className={className} style={s} {...a} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>,
     calendar: <svg className={className} style={s} {...a} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>,
     github: <svg className={className} style={s} {...a} fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>,
@@ -32,11 +31,11 @@ function Icon({ name, className = "w-6 h-6", style }: { name: string; className?
 const trackAccents = ["var(--red)", "var(--mint)", "var(--purple)", "var(--red)", "var(--mint)", "var(--purple)"];
 
 const slides = [
-  { src: "/Slideshow/winner.jpg", alt: "Winning team celebrating with medals and trophy at a previous CyberUtsav round" },
-  { src: "/Slideshow/winner2.jpg", alt: "Prize winners on stage at a previous CyberUtsav event" },
-  { src: "/Slideshow/winner3.png", alt: "Participants receiving awards at a previous CyberUtsav round" },
-  { src: "/Slideshow/winner4.png", alt: "Team photo of winners at a previous CyberUtsav hackathon" },
-  { src: "/Slideshow/winner5.png", alt: "Award ceremony moment from a previous CyberUtsav hackathon" },
+  { src: "/Slideshow/winner.webp", alt: "Three students in patterned scarves with two organizers in front of a red curtain" },
+  { src: "/Slideshow/winner2.webp", alt: "A team of four celebrating in front of a CyberUtsav 2.0 banner" },
+  { src: "/Slideshow/winner3.webp", alt: "Students and organizers cheering together on stage" },
+  { src: "/Slideshow/winner4.webp", alt: "A team in school uniform on stage with the organizers" },
+  { src: "/Slideshow/winner5.webp", alt: "Three participants holding certificates beside the organizers" },
 ];
 
 /** Opens in a new tab; announces that to screen readers. */
@@ -67,7 +66,7 @@ const orgJsonLd = {
   url: "https://butwalhacks.com",
   logo: `${SITE_URL}/BHlogo.jpg`,
   email: CONTACT_EMAIL,
-  sameAs: ["https://github.com/butwalhacks", "https://www.linkedin.com/company/butwalhacks"],
+  sameAs: [GITHUB_URL, "https://www.linkedin.com/company/butwalhacks"],
   address: { "@type": "PostalAddress", addressLocality: "Butwal", addressRegion: "Lumbini Province", addressCountry: "NP" },
 };
 
@@ -104,8 +103,8 @@ export default function CyberUtsavLumbini() {
           </h1>
           <p className="hero-lede">
             A free, 3-day student hackathon in Butwal, January 15–17, 2027 — the Lumbini Provincial Chapter
-            of Nepal&apos;s biggest student hackathon. Winning teams get direct entry to
-            the Kathmandu Grand Finale.
+            of Nepal&apos;s biggest student hackathon. This is a selection round: winning teams go
+            straight to the Grand Finale in Kathmandu.
             <span className="hero-org-tag">Co-organized by ButwalHacks</span>
           </p>
           <div className="hero-cta-row">
@@ -156,7 +155,7 @@ export default function CyberUtsavLumbini() {
           {[
             { value: "6", label: "Competition tracks" },
             { value: "150", label: "Max participants" },
-            { value: "3", label: "Days of building" },
+            { value: "13", label: "Hours of building" },
             { value: "Rs. 0", label: "Registration cost" },
           ].map((stat) => (
             <article key={stat.label}>
@@ -201,25 +200,33 @@ export default function CyberUtsavLumbini() {
                 </dl>
               </div>
             </div>
-            <div className="receipt">
-              <h3 style={{ fontSize: "26px" }}>Why Register Now?</h3>
-              <ol className="receipt-lines numbered" style={{ listStyle: "none", padding: 0, margin: "34px 0 0" }}>
-                {[
-                  { num: "01", text: "Only 150 seats — lock in your team of 3 for Jan 15–17 in Butwal." },
-                  { num: "02", text: "Join the online workshops: hackathon basics, idea building, Git/GitHub and pitching." },
-                  { num: "03", text: "Win the Butwal round and go straight to the Kathmandu Grand Finale." },
-                ].map((item) => (
-                  <li key={item.num}>
-                    <article>
-                      <em aria-hidden="true">{item.num}</em>
-                      <strong>{item.text}</strong>
-                    </article>
-                  </li>
-                ))}
-              </ol>
-              <RegisterLink placement="about_perks" className="atlas-button dark" style={{ marginTop: "30px" }}>
-                Register Free <Icon name="arrow" className="w-4 h-4" />
-              </RegisterLink>
+            <div>
+              <div className="receipt">
+                <h3 style={{ fontSize: "26px" }}>Why Register Now?</h3>
+                <ol className="receipt-lines numbered" style={{ listStyle: "none", padding: 0, margin: "34px 0 0" }}>
+                  {[
+                    { num: "01", text: "Only 150 seats — lock in your team of 3 for Jan 15–17 in Butwal." },
+                    { num: "02", text: "Join the online workshops: hackathon basics, idea building, Git/GitHub and pitching." },
+                    { num: "03", text: "Win the Butwal round and go straight to the Kathmandu Grand Finale." },
+                  ].map((item) => (
+                    <li key={item.num}>
+                      <article>
+                        <em aria-hidden="true">{item.num}</em>
+                        <strong>{item.text}</strong>
+                      </article>
+                    </li>
+                  ))}
+                </ol>
+                <RegisterLink placement="about_perks" className="atlas-button dark" style={{ marginTop: "30px" }}>
+                  Register Free <Icon name="arrow" className="w-4 h-4" />
+                </RegisterLink>
+              </div>
+              <figure className="past-photos">
+                <Slideshow slides={slides} label="Photos from past CyberUtsav events" />
+                <figcaption>
+                  Photos from past CyberUtsav events. The Butwal round is a selection round: winning teams go straight to Kathmandu.
+                </figcaption>
+              </figure>
             </div>
           </div>
 
@@ -286,7 +293,7 @@ export default function CyberUtsavLumbini() {
           <div className="route-header">
             <h2 className="poster-title">How It Runs</h2>
             <p>
-              Three phases take teams from first idea to the national stage — the Butwal round sends its champions straight to Kathmandu.
+              Three phases take teams from first idea to the national stage — the Butwal round sends its winning teams straight to Kathmandu.
             </p>
           </div>
           <div className="route-board">
@@ -354,19 +361,8 @@ export default function CyberUtsavLumbini() {
               that believe in empowering Nepal&apos;s next generation of builders.
             </p>
           </div>
-          <div className="sponsor-tiers">
-            {[
-              { label: "Title Sponsor", cls: "stamp stamp-red", style: undefined, size: "sponsor-card-lg" },
-              { label: "Gold Partners", cls: "stamp stamp-blue", style: undefined, size: "sponsor-card-lg" },
-              { label: "Community Partners", cls: "stamp", style: { color: "var(--mint-text)" }, size: "sponsor-card-lg" },
-            ].map((tier) => (
-              <div key={tier.label} className="sponsor-tier">
-                <span className={tier.cls} style={tier.style}>{tier.label}</span>
-                <div className={`sponsor-card ${tier.size}`}>
-                  <p>Partners announced soon.<br />This spot could be yours.</p>
-                </div>
-              </div>
-            ))}
+          <div className="sponsor-card">
+            <p>Sponsors will be listed here once confirmed.</p>
           </div>
           <div style={{ textAlign: "center", marginTop: "48px" }}>
             <p style={{ color: "var(--muted)", fontWeight: 700, marginBottom: "20px" }}>
@@ -378,38 +374,19 @@ export default function CyberUtsavLumbini() {
           </div>
         </section>
 
-        {/* ═══ PRIZES ═══ */}
-        <section id="prizes" className="section-pad" data-reveal>
+        {/* ═══ WHAT WINNERS GET ═══ */}
+        <section id="winners" className="section-pad" data-reveal>
           <div className="section-label">
             <span>05</span>
-            <p>Prizes</p>
+            <p>After the Butwal Round</p>
           </div>
-          <div className="rewards-grid">
-            <div>
-              <h2 className="poster-title">
-                Rewards for<br />Innovation
-              </h2>
-              <p style={{ marginTop: "20px", color: "var(--muted)", fontSize: "17px", fontWeight: 650, lineHeight: 1.7, maxWidth: "560px" }}>
-                Cash prizes, professional mentorship, and career-boosting opportunities await the winning teams.
-              </p>
-              <Slideshow slides={slides} label="Winners from previous CyberUtsav rounds" />
-            </div>
-            <div className="receipt">
-              <h3 style={{ fontSize: "26px" }}>Prize Ledger</h3>
-              <div className="receipt-lines">
-                {prizes.map((p) => (
-                  <article key={p.title}>
-                    <Icon name="trophy" />
-                    <span>{p.title}</span>
-                    <strong>{p.value}</strong>
-                    <em className="is-tba">{p.note}</em>
-                  </article>
-                ))}
-              </div>
-              <p className="receipt-note">
-                Prize details will be published here once confirmed with sponsors.
-              </p>
-            </div>
+          <div className="route-header" style={{ marginBottom: 0 }}>
+            <h2 className="poster-title">
+              What<br />Winners Get
+            </h2>
+            <p style={{ fontSize: "17px" }}>
+              This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu.
+            </p>
           </div>
         </section>
 
@@ -424,7 +401,7 @@ export default function CyberUtsavLumbini() {
               One Province.<br /><span style={{ color: "var(--red)" }}>One Host City.</span>
             </h2>
             <p>
-              The entire Lumbini chapter converges in Butwal for a 3-day provincial qualifier where winning teams advance directly to the Kathmandu Grand Finale.
+              The entire Lumbini chapter converges in Butwal for a 3-day provincial qualifier where winning teams go straight to the Kathmandu Grand Finale.
             </p>
           </div>
           <div className="city-details-grid">
@@ -439,13 +416,13 @@ export default function CyberUtsavLumbini() {
             <div className="receipt info-card">
               <h3><Icon name="calendar" /> Format</h3>
               <p>
-                A 3-day hackathon, January 15–17, 2027: a 6-hour sprint on Day 1, a 7-hour sprint on Day 2, then judging and awards on Day 3. Teams of 3 develop, pitch, and compete for the championship title.
+                A 3-day hackathon, January 15–17, 2027: a 6-hour sprint on Day 1, a 7-hour sprint on Day 2, then judging and results on Day 3. Teams of 3 develop, pitch, and compete for a place at the Grand Finale.
               </p>
             </div>
             <div className="receipt info-card">
-              <h3><Icon name="trophy" /> What&apos;s at Stake</h3>
+              <h3><Icon name="arrow" /> What&apos;s Next</h3>
               <p>
-                Winners advance directly to the Kathmandu Grand Finale competing for the champion trophy, cash prizes, and career-boosting opportunities.
+                This is a selection round. Winning teams go straight to the CyberUtsav Grand Finale in Kathmandu.
               </p>
             </div>
             <div className="receipt info-card">
@@ -485,8 +462,8 @@ export default function CyberUtsavLumbini() {
                 student developer community — building, teaching, and organizing hackathons
                 to put western Nepal on the innovation map.
               </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "20px" }}>
-                <a href="https://github.com/butwalhacks" target="_blank" rel="noopener noreferrer" className="team-socials-link">
+              <div className="spotlight-links">
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="team-socials-link">
                   <Icon name="github" /> GitHub
                 </a>
                 <a href="https://butwalhacks.com" target="_blank" rel="noopener noreferrer" className="team-socials-link">
@@ -512,10 +489,8 @@ export default function CyberUtsavLumbini() {
                     </span>
                   )}
                 </div>
-                <div style={{ padding: "22px" }}>
-                  <h3 style={{ marginTop: 0, fontSize: "clamp(22px, 2vw, 28px)" }}>
-                    {member.name}
-                  </h3>
+                <div className="team-card-body">
+                  <h3>{member.name}</h3>
                   <p className="team-role">{member.role}</p>
                   <span style={{ display: "inline-block", marginTop: "10px", color: "var(--muted)", fontFamily: "var(--font-space), 'Space Grotesk', Inter, sans-serif", fontSize: "12px", fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>
                     {member.org}
@@ -639,7 +614,7 @@ export default function CyberUtsavLumbini() {
             <Image src="/CUlogo.jpg" alt="CyberUtsav" width={48} height={48} />
           </div>
           <p>
-            The Lumbini Provincial Chapter of Nepal&apos;s biggest student hackathon — hosted in Butwal, co-organized by ButwalHacks. Winners advance to the Kathmandu Grand Finale.
+            The Lumbini Provincial Chapter of Nepal&apos;s biggest student hackathon — hosted in Butwal, co-organized by ButwalHacks. A selection round: winning teams go straight to the Kathmandu Grand Finale.
           </p>
         </div>
         <div>
@@ -658,7 +633,7 @@ export default function CyberUtsavLumbini() {
           <h3>National Series</h3>
           <a href="https://cyberutsav.com" target="_blank" rel="noopener noreferrer">CyberUtsav (Parent)</a>
           <a href="https://cyberutsav.com/cities/butwal" target="_blank" rel="noopener noreferrer">Butwal on cyberutsav.com</a>
-          <a href="https://github.com/Prarambha369/CyberUtsavLumbini" target="_blank" rel="noopener noreferrer" className="footer-github" style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginTop: "16px" }}>
+          <a href="https://github.com/Prarambha369/CyberUtsavLumbini" target="_blank" rel="noopener noreferrer" className="footer-github" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px" }}>
             <Icon name="github" className="w-5 h-5" /> GitHub
           </a>
         </div>

@@ -223,8 +223,8 @@ button {
 .theme-toggle {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 2px solid var(--ink);
   border-radius: 50%;
   color: var(--ink);
@@ -523,10 +523,10 @@ button {
 .hero-ticket-row span {
   color: var(--muted);
   font-family: var(--font-space), "Space Grotesk", Inter, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   line-height: 1.35;
   min-width: 0;
 }
@@ -570,7 +570,7 @@ button {
   background: var(--ink);
   color: var(--paper-2);
   font-family: var(--font-space), "Space Grotesk", Inter, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -943,14 +943,7 @@ button {
   text-wrap: pretty;
 }
 
-/* ───────────────────────── Rewards ───────────────────────── */
-
-.rewards-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.58fr);
-  gap: 44px;
-  align-items: start;
-}
+/* ───────────────────────── Receipt cards ───────────────────────── */
 
 .receipt {
   min-width: 0;
@@ -998,7 +991,7 @@ button {
 
 .receipt-lines span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1190,14 +1183,14 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
+  min-height: 44px;
   border: 2px solid var(--paper);
   border-radius: 999px;
   padding: 0 11px;
   color: var(--paper);
   background: transparent;
   font-family: var(--font-space), "Space Grotesk", Inter, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 950;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1284,7 +1277,7 @@ button {
   font-size: 56px;
 }
 
-.team-grid article > div {
+.team-grid .team-card-body {
   padding: 22px;
 }
 
@@ -1302,9 +1295,8 @@ button {
 }
 
 .team-grid h3 {
-  margin-top: 16px;
   font-family: var(--font-archivo), "Archivo Black", Impact, sans-serif;
-  font-size: clamp(26px, 2.4vw, 34px);
+  font-size: clamp(22px, 2vw, 28px);
   line-height: 0.92;
   text-transform: uppercase;
   letter-spacing: -0.05em;
@@ -1540,7 +1532,7 @@ button {
 
 .atlas-footer a:not(.footer-github) {
   display: block;
-  margin-top: 12px;
+  padding: 9px 0;
   color: color-mix(in srgb, var(--ink) 75%, transparent);
   font-weight: 750;
   width: fit-content;
@@ -1598,12 +1590,22 @@ button {
 
 /* ───────────────────────── Slideshow ───────────────────────── */
 
+.past-photos {
+  margin: 44px 0 0;
+}
+
+.past-photos figcaption {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
 .slideshow-container {
   position: relative;
   width: 100%;
   max-width: 640px;
   aspect-ratio: 16 / 10;
-  margin-top: 28px;
   border: 3px solid var(--ink);
   border-radius: 16px;
   overflow: hidden;
@@ -1633,20 +1635,21 @@ button {
   left: 50%;
   z-index: 2;
   display: flex;
-  gap: 2px;
-  padding: 2px 6px;
+  padding: 0 4px;
   border-radius: 999px;
   background: rgba(16, 16, 20, 0.55);
   transform: translateX(-50%);
 }
 
+.slideshow-container .slide-toggle,
 .slideshow-container .slide-dot {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
+  color: var(--on-accent);
   background: transparent;
   cursor: pointer;
 }
@@ -1671,17 +1674,7 @@ button {
 
 /* ───────────────────────── Scroll Reveal ───────────────────────── */
 
-/* Only hide reveal targets when JS is running, so content never stays invisible */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.js [data-reveal].revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* Sections are never hidden while they wait to be revealed: that left blank screens on phones */
 
 /* Staggered children reveal */
 [data-reveal].revealed > .stagger-children > * {
@@ -1896,12 +1889,6 @@ button {
 /* ───────────────────────── Reduced Motion ───────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   .poster-hero > div:first-child,
   .poster-hero .hero-meta,
   .poster-hero .hero-cta-row,
@@ -2052,26 +2039,6 @@ button {
 
 /* ───────────────────────── Sponsor section ───────────────────────── */
 
-.sponsor-tiers {
-  display: grid;
-  gap: 42px;
-}
-
-.sponsor-tiers {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.sponsor-tier {
-  display: grid;
-  gap: 16px;
-  align-content: start;
-}
-
-.sponsor-tier .stamp {
-  justify-self: start;
-}
-
 .sponsor-card {
   padding: 20px;
   text-align: center;
@@ -2103,10 +2070,6 @@ button {
 .sponsor-card:hover {
   border-color: var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
-}
-
-.sponsor-card-lg {
-  min-height: 160px;
 }
 
 .sponsor-card-sm {
@@ -2197,7 +2160,6 @@ button {
   .manifesto-grid,
   .wall-heading,
   .route-header,
-  .rewards-grid,
   .passport-heading,
   .team-roster-head {
     grid-template-columns: 1fr;
@@ -2261,10 +2223,6 @@ button {
   }
 
   .format-tickets {
-    grid-template-columns: 1fr;
-  }
-
-  .city-details-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2340,8 +2298,7 @@ button {
   .manifesto-panels,
   .track-posters,
   .route-board,
-  .format-tickets,
-  .city-details-grid {
+  .format-tickets {
     grid-template-columns: 1fr;
   }
 
@@ -2492,10 +2449,6 @@ button {
   }
 
   .format-tickets {
-    grid-template-columns: 1fr;
-  }
-
-  .city-details-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -2695,6 +2648,19 @@ button {
 }
 
 /* ButwalHacks spotlight social links */
+.spotlight-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .spotlight-links {
+    justify-content: center;
+  }
+}
+
 .butwalhacks-spotlight .team-socials-link {
   border-color: color-mix(in srgb, var(--paper) 55%, transparent);
 }
@@ -3026,24 +2992,6 @@ button {
   line-height: 1.5;
 }
 
-.receipt-lines .is-tba {
-  color: var(--muted);
-  font-family: var(--font-space), "Space Grotesk", Inter, sans-serif;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.receipt-note {
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.6;
-}
-
-.receipt-note a,
 .inline-link {
   color: var(--red-text);
   font-weight: 800;
@@ -3163,15 +3111,33 @@ button {
   .theme-toggle {
     justify-self: end;
   }
-
-  .sponsor-tiers {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
   .slideshow-container {
     aspect-ratio: 4 / 3;
+  }
+
+  .city-details-grid article {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+
+  .city-details-grid strong {
+    margin-top: 14px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 14px;
+  }
+
+  .team-grid h3 {
+    font-size: clamp(15px, 4.6vw, 22px);
+  }
+
+  .team-grid .team-card-body {
+    padding: 14px 12px;
   }
 
   .hero-stat-strip {

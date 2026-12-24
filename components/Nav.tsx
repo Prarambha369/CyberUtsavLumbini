@@ -51,7 +51,7 @@ export default function Nav() {
     return () => mq.removeEventListener("change", onSystemChange);
   }, []);
 
-  // Close the mobile menu on Escape or when resizing up to desktop.
+  // Close the mobile menu on Escape, on a tap outside it, or when resizing up to desktop.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -60,11 +60,17 @@ export default function Nav() {
       if (document.activeElement?.closest("#mobile-menu")) toggleRef.current?.focus();
       setOpen(false);
     };
+    const onPointerDown = (e: PointerEvent) => {
+      const el = e.target as Element;
+      if (!el.closest("#mobile-menu") && !toggleRef.current?.contains(el)) setOpen(false);
+    };
     const onResize = () => window.innerWidth > 980 && setOpen(false);
     window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", onResize);
     };
   }, [open]);
