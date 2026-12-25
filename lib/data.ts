@@ -28,7 +28,7 @@ export const keyFacts = [
   { label: "Team", value: "3 members per team" },
   { label: "Cost", value: "Free — Rs. 0 registration" },
   { label: "Capacity", value: "Up to 150 participants" },
-  { label: "Round", value: "Selection round: winning teams go straight to the Grand Finale in Kathmandu" },
+  { label: "Round", value: "Selection round: the winning team goes straight to the Grand Finale in Kathmandu" },
 ];
 
 export const tracks = [
@@ -150,7 +150,7 @@ export const dailySchedule = [
       { time: "13:00 – 14:00", what: "Lunch" },
       { time: "14:00 – 16:00", what: "Judging continues" },
       { time: "16:00 – 16:30", what: "Networking break" },
-      { time: "16:30 – 17:30", what: "Winning teams announced", highlight: true },
+      { time: "16:30 – 17:30", what: "Winning team announced", highlight: true },
     ],
   },
 ];
@@ -159,7 +159,7 @@ export const faqs = [
   {
     question: "What is CyberUtsav Lumbini?",
     answer:
-      "CyberUtsav Lumbini is a free, 3-day student hackathon in Butwal, Nepal, running January 15–17, 2027. It is the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series organized by Tech Gurkha Digital Services, and is co-organized by ButwalHacks. It is a selection round: winning teams go straight to the Grand Finale in Kathmandu.",
+      "CyberUtsav Lumbini is a free, 3-day student hackathon in Butwal, Nepal, running January 15–17, 2027. It is the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series organized by Tech Gurkha Digital Services, and is co-organized by ButwalHacks. It is a selection round: the winning team goes straight to the Grand Finale in Kathmandu.",
   },
   {
     question: "How do I register for CyberUtsav Lumbini?",
@@ -189,7 +189,7 @@ export const faqs = [
   {
     question: "What is the daily schedule?",
     answer:
-      "Each day starts with check-in at 9:00 AM. Day 1 (Jan 15) has the opening ceremony and a 6-hour build sprint from 11:00 AM to 5:00 PM. Day 2 (Jan 16) is a 7-hour sprint from 10:00 AM to 5:00 PM. Day 3 (Jan 17) is judging from 10:00 AM, a networking break, and the winning teams announced from 4:30 to 5:30 PM.",
+      "Each day starts with check-in at 9:00 AM. Day 1 (Jan 15) has the opening ceremony and a 6-hour build sprint from 11:00 AM to 5:00 PM. Day 2 (Jan 16) is a 7-hour sprint from 10:00 AM to 5:00 PM. Day 3 (Jan 17) is judging from 10:00 AM, a networking break, and the winning team announced from 4:30 to 5:30 PM.",
   },
   {
     question: "Is food provided?",
@@ -207,17 +207,17 @@ export const faqs = [
   {
     question: "What do the winners get?",
     answer:
-      "This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round. The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027.",
+      "This is a selection round. The winning team from Butwal goes straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round. The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027.",
   },
   {
     question: "What is not announced yet?",
     answer:
-      "The closing date for registration, how many teams go through to Kathmandu, travel to the Grand Finale, the dates of the online workshops, what to bring (such as a laptop), internet at the venue, and whether you can join without a full team. Email the organizers to ask.",
+      "The closing date for registration, travel to the Grand Finale, the dates of the online workshops, what to bring (such as a laptop), internet at the venue, and whether you can join without a full team. Email the organizers to ask.",
   },
   {
     question: "Is CyberUtsav Lumbini the same as CyberUtsav 3.0?",
     answer:
-      "No. CyberUtsav 3.0 is the current edition of the national CyberUtsav series. CyberUtsav Lumbini is one provincial chapter of it — a regional selection round held in Butwal whose winners go on to the national Grand Finale in Kathmandu.",
+      "No. CyberUtsav 3.0 is the current edition of the national CyberUtsav series. CyberUtsav Lumbini is one provincial chapter of it — a regional selection round held in Butwal whose winning team goes on to the national Grand Finale in Kathmandu.",
   },
 ];
 

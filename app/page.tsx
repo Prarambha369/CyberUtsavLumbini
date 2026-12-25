@@ -106,8 +106,8 @@ export default function CyberUtsavLumbini() {
             </h1>
             <p className="hero-lede">
               A free, 3-day student hackathon in Butwal, January 15–17, 2027 — the Lumbini Provincial Chapter
-              of Nepal&apos;s biggest student hackathon. This is a selection round: winning teams go
-              straight to the Grand Finale in Kathmandu.
+              of Nepal&apos;s biggest student hackathon. This is a selection round: the winning team
+              goes straight to the Grand Finale in Kathmandu.
               <span className="hero-org-tag">Co-organized by ButwalHacks</span>
             </p>
             <div className="hero-cta-row">
@@ -396,12 +396,12 @@ export default function CyberUtsavLumbini() {
             </h2>
             <div className="winner-notes">
               <p>
-                This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu.
+                This is a selection round. The winning team from Butwal goes straight to the CyberUtsav Grand Finale in Kathmandu.
                 No prizes are given at this round.
               </p>
               <p>
                 The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027. Not announced yet for
-                Butwal: how many teams go through, and travel to Kathmandu.
+                Butwal: travel to Kathmandu.
               </p>
             </div>
           </div>
@@ -628,7 +628,7 @@ export default function CyberUtsavLumbini() {
             <Image src="/CUlogo.jpg" alt="CyberUtsav" width={48} height={48} />
           </div>
           <p>
-            The Lumbini Provincial Chapter of Nepal&apos;s biggest student hackathon — hosted in Butwal, co-organized by ButwalHacks. A selection round: winning teams go straight to the Kathmandu Grand Finale.
+            The Lumbini Provincial Chapter of Nepal&apos;s biggest student hackathon — hosted in Butwal, co-organized by ButwalHacks. A selection round: the winning team goes straight to the Kathmandu Grand Finale.
           </p>
         </div>
         <div>
