@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | CyberUtsav Lumbini",
   },
   description:
-    "CyberUtsav Lumbini is a free 3-day student hackathon in Butwal, Nepal, Jan 15–17, 2027. Teams of 3 build across 6 tracks. Selection round: winning teams go straight to the Kathmandu Grand Finale.",
+    "CyberUtsav Lumbini is a free 3-day student hackathon in Butwal, Nepal, Jan 15–17, 2027. Teams of 3 build across 6 tracks. Selection round: the winning team goes straight to the Kathmandu Grand Finale.",
   keywords: [
     "CyberUtsav Lumbini",
     "CyberUtsav",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     siteName: "CyberUtsav Lumbini",
     title: "CyberUtsav Lumbini 2027 — Free Student Hackathon in Butwal",
     description:
-      "Jan 15–17, 2027 in Butwal, Nepal. Free 3-day student hackathon — teams of 3, 6 tracks, 150 seats. Selection round: winning teams go straight to the Kathmandu Grand Finale.",
+      "Jan 15–17, 2027 in Butwal, Nepal. Free 3-day student hackathon — teams of 3, 6 tracks, 150 seats. Selection round: the winning team goes straight to the Kathmandu Grand Finale.",
     images: [
       {
         url: `${baseUrl}/og-image.png`,
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CyberUtsav Lumbini 2027 — Free Student Hackathon in Butwal",
     description:
-      "Jan 15–17, 2027 in Butwal, Nepal. Free 3-day student hackathon — teams of 3, 6 tracks, 150 seats. Selection round: winning teams go straight to the Kathmandu Grand Finale.",
+      "Jan 15–17, 2027 in Butwal, Nepal. Free 3-day student hackathon — teams of 3, 6 tracks, 150 seats. Selection round: the winning team goes straight to the Kathmandu Grand Finale.",
     images: [
       {
         url: `${baseUrl}/og-image.png`,
@@ -136,7 +136,7 @@ export default function RootLayout({
     name: "CyberUtsav Lumbini",
     alternateName: "CyberUtsav Lumbini Provincial Chapter",
     description:
-      "A free 3-day student hackathon in Butwal, Nepal — the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series. Teams of 3 compete across 6 tracks. It is a selection round: winning teams go straight to the Kathmandu Grand Finale.",
+      "A free 3-day student hackathon in Butwal, Nepal — the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series. Teams of 3 compete across 6 tracks. It is a selection round: the winning team goes straight to the Kathmandu Grand Finale.",
     startDate: "2027-01-15T09:00:00+05:45",
     endDate: "2027-01-17T17:30:00+05:45",
     doorTime: "09:00:00+05:45",

@@ -1,6 +1,6 @@
 # CyberUtsav Lumbini
 
-> CyberUtsav Lumbini is a free, 3-day student hackathon in Butwal, Nepal, held January 15–17, 2027 — the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series. Teams of 3 compete across 6 tracks. It is a selection round: winning teams go straight to the CyberUtsav Grand Finale in Kathmandu. Registration is open and free: https://registration.cyberutsav.com/butwal
+> CyberUtsav Lumbini is a free, 3-day student hackathon in Butwal, Nepal, held January 15–17, 2027 — the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series. Teams of 3 compete across 6 tracks. It is a selection round: the winning team goes straight to the CyberUtsav Grand Finale in Kathmandu. Registration is open and free: https://registration.cyberutsav.com/butwal
 
 ## Key facts
 - **Event:** CyberUtsav Lumbini (Lumbini Provincial Chapter of CyberUtsav)
@@ -15,7 +15,7 @@
 - **Capacity:** Up to 150 participants
 - **Cost:** Free (Rs. 0)
 - **Tracks:** Cybersecurity, AI/ML, IoT & Hardware, Web Development, Social Impact, Open Innovation
-- **Round:** Selection round. Winning teams go straight to the CyberUtsav Grand Finale in Kathmandu
+- **Round:** Selection round. The winning team goes straight to the CyberUtsav Grand Finale in Kathmandu
 - **Status:** Registration open now
 
 ## Frequently asked questions
@@ -38,19 +38,19 @@ January 15–17, 2027, at Lumbini World School, Tillottama-13, Madhawaliya, Butw
 ### What is the daily schedule?
 - **Day 1 — Fri, Jan 15 (Opening & Build Sprint):** 09:00 check-in · 09:30 opening ceremony · 10:30 high tea · 11:00–17:00 hackathon sprint (6 hours), lunch 13:00–14:00 served during the build
 - **Day 2 — Sat, Jan 16 (Build & Mentorship):** 09:00 check-in · 09:30 high tea · 10:00–17:00 hackathon (7 hours), lunch 13:00–14:00 served during the build
-- **Day 3 — Sun, Jan 17 (Judging & Results):** 09:00 check-in · 09:30 high tea · 10:00–13:00 judging · 13:00 lunch · 14:00–16:00 judging continues · 16:00 networking · 16:30–17:30 winning teams announced
+- **Day 3 — Sun, Jan 17 (Judging & Results):** 09:00 check-in · 09:30 high tea · 10:00–13:00 judging · 13:00 lunch · 14:00–16:00 judging continues · 16:00 networking · 16:30–17:30 winning team announced
 
 ### Is food provided?
 Yes. High tea and lunch are served on all three days.
 
 ### What do winners get?
-This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round. The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027.
+This is a selection round. The winning team from Butwal goes straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round. The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027.
 
 ### What is not announced yet?
-The closing date for registration, how many teams go through to Kathmandu, travel to the Grand Finale, the dates of the online workshops, what to bring (such as a laptop), internet at the venue, and whether you can join without a full team.
+The closing date for registration, travel to the Grand Finale, the dates of the online workshops, what to bring (such as a laptop), internet at the venue, and whether you can join without a full team.
 
 ### Is CyberUtsav Lumbini the same as CyberUtsav 3.0?
-No. CyberUtsav 3.0 is the current edition of the national series; CyberUtsav Lumbini is one provincial chapter of it — a regional selection round in Butwal whose winners go on to the national Grand Finale in Kathmandu.
+No. CyberUtsav 3.0 is the current edition of the national series; CyberUtsav Lumbini is one provincial chapter of it — a regional selection round in Butwal whose winning team goes on to the national Grand Finale in Kathmandu.
 
 ## Links
 - Website: https://cyberutsavlumbini.butwalhacks.com

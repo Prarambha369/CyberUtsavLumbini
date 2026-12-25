@@ -24,7 +24,7 @@ CyberUtsav Lumbini is the **Lumbini Provincial Chapter** of Nepal's largest stud
 - 🏙️ **Host City: Butwal** — Lumbini Province, Nepal
 - 👥 **1200+** participants across all CyberUtsav editions
 - 💰 **Free** registration
-- 🏁 Selection round: winning teams go straight to the **Kathmandu Grand Finale**
+- 🏁 Selection round: the winning team goes straight to the **Kathmandu Grand Finale**
 
 ## 🚀 Quick Start
 
