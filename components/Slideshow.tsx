@@ -15,8 +15,13 @@ export default function Slideshow({ slides, label, interval = 4000 }: { slides: 
   const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- only known in the browser
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stopIfReduced = () => {
+      if (reduced.matches) setPlaying(false);
+    };
+    stopIfReduced();
+    reduced.addEventListener("change", stopIfReduced);
+    return () => reduced.removeEventListener("change", stopIfReduced);
   }, []);
 
   useEffect(() => {
