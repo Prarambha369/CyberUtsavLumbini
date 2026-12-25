@@ -120,7 +120,7 @@ export default function CyberUtsavLumbini() {
             </div>
             <p className="hero-status">
               <span className="live-dot" aria-hidden="true" />
-              Registration open, closing date not announced yet · Free · Lumbini World School
+              Registration open until places are full · Free · Lumbini World School
             </p>
           </div>
 
@@ -134,7 +134,7 @@ export default function CyberUtsavLumbini() {
               <div className="hero-ticket-row">
                 <strong>Butwal</strong>
                 <span>Venue &mdash; Lumbini World School</span>
-                <em>Tillottama-13</em>
+                <em>Tilottama-13</em>
               </div>
               <div className="hero-ticket-row">
                 <strong>3 Days</strong>
@@ -400,8 +400,8 @@ export default function CyberUtsavLumbini() {
                 No prizes are given at this round.
               </p>
               <p>
-                The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027. Not announced yet for
-                Butwal: travel to Kathmandu.
+                The Grand Finale is on February 19–21, 2027. The national organizers plan to sponsor the winning
+                team&apos;s trip to Kathmandu, including travel and accommodation.
               </p>
             </div>
           </div>
@@ -439,7 +439,7 @@ export default function CyberUtsavLumbini() {
             <div className="receipt info-card">
               <h3><Icon name="mapPin" /> Where</h3>
               <p>
-                Lumbini World School, Tillottama-13, Madhawaliya, Butwal, Lumbini Province 32903, Nepal.
+                Lumbini World School, Tilottama-13, Madhawaliya, Butwal, Lumbini Province 32903, Nepal. WiFi Nepal provides the internet, and power strips are provided.
               </p>
             </div>
           </div>
@@ -612,7 +612,7 @@ export default function CyberUtsavLumbini() {
             <span className="stamp">Limited to 150 participants</span>
             <h2 id="register-title" className="poster-title">Ready to Pick Your Track?</h2>
             <p>
-              Butwal · {EVENT_DATES}. Form a team of 3 and have all three members&apos; details ready. Registration is free.
+              Butwal · {EVENT_DATES}. Form a team of 3 and have all three members&apos; details ready. Registration is free and stays open until places are full.
             </p>
           </div>
           <RegisterLink placement="final_banner" className="atlas-button paper">
