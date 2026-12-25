@@ -1,6 +1,7 @@
 export const SITE_URL = "https://cyberutsavlumbini.butwalhacks.com";
 export const REGISTER_URL = "https://registration.cyberutsav.com/butwal";
 export const CONTACT_EMAIL = "prarambha@butwalhacks.com";
+export const GITHUB_URL = "https://github.com/Prarambha369/Butwal-Hacks";
 
 /** Confirmed Butwal round dates (ISO for structured data, plus display text). */
 export const EVENT_START = "2027-01-15";
@@ -27,7 +28,7 @@ export const keyFacts = [
   { label: "Team", value: "3 members per team" },
   { label: "Cost", value: "Free — Rs. 0 registration" },
   { label: "Capacity", value: "Up to 150 participants" },
-  { label: "Reward", value: "Winners advance to the Kathmandu Grand Finale" },
+  { label: "Round", value: "Selection round: winning teams go straight to the Grand Finale in Kathmandu" },
 ];
 
 export const tracks = [
@@ -78,7 +79,7 @@ export const tracks = [
 export const hostCityDetails = [
   { label: "City", value: "Butwal" },
   { label: "Province", value: "Lumbini" },
-  { label: "Round", value: "Provincial city qualifier" },
+  { label: "Round", value: "Selection round" },
   { label: "Date", value: "Jan 15 – Jan 17, 2027" },
   { label: "Venue", value: "Lumbini World School" },
   { label: "Registration", value: "Open now" },
@@ -88,7 +89,8 @@ export const timeline = [
   {
     phase: "Phase 1",
     title: "Online Workshops",
-    description: "Hackathon basics, idea building, Git/GitHub, and pitching.",
+    description: "Hackathon basics, idea building, Git/GitHub, and pitching. Dates not announced yet.",
+    ask: "Ask the organizers",
   },
   {
     phase: "Phase 2",
@@ -98,7 +100,7 @@ export const timeline = [
   {
     phase: "Phase 3",
     title: "Grand Finale",
-    description: "City winners compete in Kathmandu for one champion trophy.",
+    description: "Winning teams from the city rounds compete at the national Grand Finale in Kathmandu.",
   },
 ];
 
@@ -140,7 +142,7 @@ export const dailySchedule = [
     day: "Day 3",
     date: "Sun, Jan 17",
     iso: "2027-01-17",
-    title: "Judgement & Awards",
+    title: "Judging & Results",
     items: [
       { time: "09:00 – 09:30", what: "Check-in" },
       { time: "09:30 – 10:00", what: "High tea" },
@@ -148,28 +150,22 @@ export const dailySchedule = [
       { time: "13:00 – 14:00", what: "Lunch" },
       { time: "14:00 – 16:00", what: "Judging continues" },
       { time: "16:00 – 16:30", what: "Networking break" },
-      { time: "16:30 – 17:30", what: "Award ceremony", highlight: true },
+      { time: "16:30 – 17:30", what: "Winning teams announced", highlight: true },
     ],
   },
-];
-
-export const prizes = [
-  { title: "Overall Champion", value: "Grand Prize", note: "To be announced" },
-  { title: "Track Winners", value: "Per-Track Prize", note: "To be announced" },
-  { title: "Every Participant", value: "Swags & Perks", note: "To be announced" },
-  { title: "Career Growth", value: "Beyond Cash", note: "To be announced" },
 ];
 
 export const faqs = [
   {
     question: "What is CyberUtsav Lumbini?",
     answer:
-      "CyberUtsav Lumbini is a free, 3-day student hackathon in Butwal, Nepal, running January 15–17, 2027. It is the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series organized by Tech Gurkha Digital Services, and is co-organized by ButwalHacks. Winning teams advance to the Kathmandu Grand Finale.",
+      "CyberUtsav Lumbini is a free, 3-day student hackathon in Butwal, Nepal, running January 15–17, 2027. It is the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series organized by Tech Gurkha Digital Services, and is co-organized by ButwalHacks. It is a selection round: winning teams go straight to the Grand Finale in Kathmandu.",
   },
   {
     question: "How do I register for CyberUtsav Lumbini?",
     answer:
-      "Register online at registration.cyberutsav.com/butwal. It is free and takes less than 2 minutes. Register as a team of 3: one team leader and two members.",
+      "Register online at registration.cyberutsav.com/butwal. It is free. Register as a team of 3: one team leader and two members. Have each member's name, phone number, email, school, grade and age ready.",
+    register: true,
   },
   {
     question: "Is it free to participate?",
@@ -188,12 +184,12 @@ export const faqs = [
   {
     question: "How long is the hackathon?",
     answer:
-      "The Butwal round runs for 3 days on-site, January 15–17, 2027: a 6-hour build sprint on Day 1, a 7-hour sprint on Day 2 (13 hours of building in total), and judging plus the award ceremony on Day 3.",
+      "The Butwal round runs for 3 days on-site, January 15–17, 2027: a 6-hour build sprint on Day 1, a 7-hour sprint on Day 2 (13 hours of building in total), and judging plus the results on Day 3.",
   },
   {
     question: "What is the daily schedule?",
     answer:
-      "Each day starts with check-in at 9:00 AM. Day 1 (Jan 15) has the opening ceremony and a 6-hour build sprint from 11:00 AM to 5:00 PM. Day 2 (Jan 16) is a 7-hour sprint from 10:00 AM to 5:00 PM. Day 3 (Jan 17) is judging from 10:00 AM, a networking break, and the award ceremony from 4:30 to 5:30 PM.",
+      "Each day starts with check-in at 9:00 AM. Day 1 (Jan 15) has the opening ceremony and a 6-hour build sprint from 11:00 AM to 5:00 PM. Day 2 (Jan 16) is a 7-hour sprint from 10:00 AM to 5:00 PM. Day 3 (Jan 17) is judging from 10:00 AM, a networking break, and the winning teams announced from 4:30 to 5:30 PM.",
   },
   {
     question: "Is food provided?",
@@ -211,7 +207,12 @@ export const faqs = [
   {
     question: "What do the winners get?",
     answer:
-      "Winning teams from the Butwal round advance directly to the CyberUtsav Grand Finale in Kathmandu to compete for the champion trophy. Prize details for the Lumbini round will be announced once confirmed with sponsors.",
+      "This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round. The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027.",
+  },
+  {
+    question: "What is not announced yet?",
+    answer:
+      "The closing date for registration, how many teams go through to Kathmandu, travel to the Grand Finale, the dates of the online workshops, what to bring (such as a laptop), internet at the venue, and whether you can join without a full team. Email the organizers to ask.",
   },
   {
     question: "Is CyberUtsav Lumbini the same as CyberUtsav 3.0?",
@@ -255,7 +256,7 @@ export const team = [
     org: "Butwal Chapter",
     initials: "PB",
     color: "var(--red)",
-    photo: "/photos/Prarambha.png",
+    photo: "/photos/Prarambha.webp",
     github: null,
     linkedin: null,
   },
@@ -265,7 +266,7 @@ export const team = [
     org: "Butwal Chapter",
     initials: "HC",
     color: "var(--purple)",
-    photo: "/photos/Hardik.png",
+    photo: "/photos/Hardik.webp",
     github: null,
     linkedin: null,
   },
@@ -275,7 +276,7 @@ export const team = [
     org: "Butwal Chapter",
     initials: "RC",
     color: "var(--mint)",
-    photo: "/photos/Rabin.png",
+    photo: "/photos/Rabin.webp",
     github: null,
     linkedin: null,
   },
@@ -285,7 +286,7 @@ export const team = [
     org: "Butwal Chapter",
     initials: "BA",
     color: "var(--purple)",
-    photo: "/photos/Basanta.png",
+    photo: "/photos/Basanta.webp",
     github: null,
     linkedin: null,
   },
@@ -295,7 +296,7 @@ export const team = [
     org: "Butwal Chapter",
     initials: "SG",
     color: "var(--red)",
-    photo: "/photos/Saksham.png",
+    photo: "/photos/Saksham.webp",
     github: null,
     linkedin: null,
   },
@@ -305,7 +306,7 @@ export const team = [
     org: "Butwal Chapter",
     initials: "SK",
     color: "var(--mint)",
-    photo: "/photos/Sangam.png",
+    photo: "/photos/Sangam.webp",
     github: null,
     linkedin: null,
   },

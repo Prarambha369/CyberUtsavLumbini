@@ -1,1 +1,1 @@
-Place team photos here: Basanta.png, Hardik.png, Prarambha.png, Rabin.png, Saksham.png, Sangam.png
+Place team photos here: Basanta.webp, Hardik.webp, Prarambha.webp, Rabin.webp, Saksham.webp, Sangam.webp (720 px wide)

@@ -24,7 +24,7 @@ CyberUtsav Lumbini is the **Lumbini Provincial Chapter** of Nepal's largest stud
 - 🏙️ **Host City: Butwal** — Lumbini Province, Nepal
 - 👥 **1200+** participants across all CyberUtsav editions
 - 💰 **Free** registration
-- 🏆 Winners advance to **Kathmandu Grand Finale**
+- 🏁 Selection round: winning teams go straight to the **Kathmandu Grand Finale**
 
 ## 🚀 Quick Start
 
@@ -56,7 +56,7 @@ CyberUtsavLumbini/
 ├── components/
 │   └── Nav.tsx              # Sticky nav with mobile hamburger
 ├── lib/
-│   └── data.ts              # Tracks, timeline, FAQ, prizes, team, past events
+│   └── data.ts              # Tracks, timeline, FAQ, schedule, team
 ├── public/
 │   ├── _headers             # Security headers (Cloudflare Pages)
 │   ├── llms.txt             # AI crawler friendly site description
@@ -89,17 +89,16 @@ CyberUtsavLumbini/
 
 | # | Section | Description |
 |---|---------|-------------|
-| 01 | **About** | Event description, Why Participate, Network/Build/Pitch |
+| 01 | **About** | Event description, reasons to register, past-event photos, Network/Build/Pitch |
 | 02 | **Tracks** | 6 competition tracks with icons and examples |
-| 03 | **Schedule** | 4-step process + 3-phase timeline |
-| 04 | **Prizes** | 4 prize categories |
-| 05 | **Butwal Round** | Host city details |
-| 06 | **Team** | ButwalHacks spotlight + team photo grid |
-| 07 | **Past Events** | ButwalHacks & CyberUtsav event history |
-| 08 | **Sponsors** | Tiered sponsor placeholders |
-| 09 | **Code of Conduct** | Commitment + event links |
-| 10 | **FAQ** | 5 expandable accordion items |
-| 11 | **Registration** | Free registration via external link |
+| 03 | **Schedule** | 4-step process + 3-phase timeline + daily timetable |
+| 04 | **Sponsors** | Sponsor notice and "Become a Sponsor" link |
+| 05 | **What Winners Get** | Direct entry to the Kathmandu Grand Finale |
+| 06 | **Butwal Round** | Host city details |
+| 07 | **Team** | ButwalHacks spotlight + team photo grid |
+| 08 | **Code of Conduct** | Commitment + event links |
+| 09 | **FAQ** | Expandable answers from `lib/data.ts` |
+| – | **Registration** | Free registration via external link |
 
 ## ✨ Features
 

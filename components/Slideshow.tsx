@@ -5,21 +5,30 @@ import Image from "next/image";
 
 export type Slide = { src: string; alt: string };
 
-/** Auto-advancing photo carousel. Pauses on hover or keyboard focus and respects reduced motion. */
+/**
+ * Auto-advancing photo carousel with a pause button. Hovering holds it for as long as the
+ * mouse stays; picking a photo or moving keyboard focus in stops it until Play is pressed.
+ */
 export default function Slideshow({ slides, label, interval = 4000 }: { slides: Slide[]; label: string; interval?: number }) {
   const [active, setActive] = useState(0);
-  // Hover and keyboard focus pause independently; rotate only when neither applies.
+  const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const paused = hovered || focused;
 
   useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Re-created whenever `active` changes, so a manual pick restarts the timer.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stopIfReduced = () => {
+      if (reduced.matches) setPlaying(false);
+    };
+    stopIfReduced();
+    reduced.addEventListener("change", stopIfReduced);
+    return () => reduced.removeEventListener("change", stopIfReduced);
+  }, []);
+
+  useEffect(() => {
+    if (!playing || hovered) return;
     const id = setTimeout(() => setActive((prev) => (prev + 1) % slides.length), interval);
     return () => clearTimeout(id);
-  }, [active, paused, slides.length, interval]);
+  }, [active, playing, hovered, slides.length, interval]);
 
   return (
     <div
@@ -27,12 +36,11 @@ export default function Slideshow({ slides, label, interval = 4000 }: { slides: 
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={(e) => {
-        // Stay paused while focus moves between photo buttons.
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      // Mouse only: a tap also fires "enter" but never "leave", which would hold the photos forever.
+      onPointerEnter={(e) => setHovered(e.pointerType === "mouse")}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => {
+        if (e.target.matches(":focus-visible") && !e.currentTarget.contains(e.relatedTarget)) setPlaying(false);
       }}
     >
       {slides.map((slide, i) => (
@@ -41,12 +49,28 @@ export default function Slideshow({ slides, label, interval = 4000 }: { slides: 
         </div>
       ))}
       <div className="slide-dots">
+        <button
+          type="button"
+          className="slide-toggle"
+          onClick={() => {
+            setPlaying(!playing);
+            setHovered(false);
+          }}
+          aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d={playing ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z"} />
+          </svg>
+        </button>
         {slides.map((slide, i) => (
           <button
             key={slide.src}
             type="button"
             className="slide-dot"
-            onClick={() => setActive(i)}
+            onClick={() => {
+              setActive(i);
+              setPlaying(false);
+            }}
             aria-label={`Show photo ${i + 1} of ${slides.length}`}
             aria-current={i === active}
           />
