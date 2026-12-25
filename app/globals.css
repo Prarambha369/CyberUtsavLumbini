@@ -125,7 +125,7 @@ button {
 }
 
 *:focus-visible {
-  outline: 3px solid var(--purple);
+  outline: 3px solid var(--purple-text);
   outline-offset: 2px;
 }
 
@@ -249,7 +249,9 @@ button {
   top: 84px;
   left: 16px;
   right: 16px;
-  z-index: 49;
+  z-index: 61; /* above the Register bar */
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
   display: grid;
   gap: 8px;
   border: 2px solid var(--ink);
@@ -851,6 +853,12 @@ button {
   color: var(--muted);
   font-weight: 650;
   line-height: 1.7;
+}
+
+.winner-notes {
+  display: grid;
+  gap: 16px;
+  font-size: 17px;
 }
 
 .route-board {

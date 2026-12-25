@@ -295,7 +295,7 @@ export default function CyberUtsavLumbini() {
           <div className="route-header">
             <h2 className="poster-title">How It Runs</h2>
             <p>
-              Three phases take teams from first idea to the national stage.
+              Your team takes four steps. The event runs in three phases, from online workshops to the national Grand Finale.
             </p>
           </div>
           <div className="route-board">
@@ -394,10 +394,16 @@ export default function CyberUtsavLumbini() {
             <h2 className="poster-title">
               What<br />Winners Get
             </h2>
-            <p style={{ fontSize: "17px" }}>
-              This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu.
-              No prizes are given at this round.
-            </p>
+            <div className="winner-notes">
+              <p>
+                This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu.
+                No prizes are given at this round.
+              </p>
+              <p>
+                The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027. Not announced yet for
+                Butwal: how many teams go through, and travel to Kathmandu.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -508,11 +514,11 @@ export default function CyberUtsavLumbini() {
 
         {/* ═══ CODE OF CONDUCT ═══ */}
         <section id="coc" className="section-pad" style={{ background: "var(--paper-2)" }} data-reveal>
-          <div className="section-label">
-            <span>08</span>
-            <p>Code of Conduct &amp; Links</p>
-          </div>
           <div style={{ maxWidth: "960px", margin: "0 auto" }}>
+            <div className="section-label">
+              <span>08</span>
+              <p>Code of Conduct &amp; Links</p>
+            </div>
             <h2 className="poster-title" style={{ marginBottom: "32px" }}>
               Code of <span style={{ color: "var(--red)" }}>Conduct</span>
             </h2>

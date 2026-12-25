@@ -164,7 +164,7 @@ export const faqs = [
   {
     question: "How do I register for CyberUtsav Lumbini?",
     answer:
-      "Register online at registration.cyberutsav.com/butwal. It is free and takes less than 2 minutes. Register as a team of 3: one team leader and two members.",
+      "Register online at registration.cyberutsav.com/butwal. It is free and takes less than 2 minutes. Register as a team of 3: one team leader and two members. Have each member's name, phone number, email, school, grade and age ready.",
     register: true,
   },
   {
@@ -207,7 +207,12 @@ export const faqs = [
   {
     question: "What do the winners get?",
     answer:
-      "This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round.",
+      "This is a selection round. Winning teams from Butwal go straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round. The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027.",
+  },
+  {
+    question: "What is not announced yet?",
+    answer:
+      "The closing date for registration, how many teams go through to Kathmandu, travel to the Grand Finale, and the dates of the online workshops. Email the organizers to ask.",
   },
   {
     question: "Is CyberUtsav Lumbini the same as CyberUtsav 3.0?",
