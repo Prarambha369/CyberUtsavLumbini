@@ -2374,6 +2374,7 @@ button {
 
   .track-poster h3 {
     margin-top: 46px;
+    font-size: clamp(24px, 8.2vw, 30px);
   }
 
   .receipt {

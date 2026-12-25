@@ -85,90 +85,90 @@ export default function CyberUtsavLumbini() {
       <ScrollReveal />
       <Nav />
 
-      {/* ═══ HERO POSTER ═══ */}
-      <header className="poster-hero">
-        <span className="poster-word" aria-hidden="true">
-          UTSAV
-        </span>
-
-        <div>
-          <div className="hero-meta">
-            <span className="stamp stamp-red">Lumbini Provincial Chapter</span>
-            <span className="stamp stamp-blue">Host City: Butwal</span>
-            <span className="stamp stamp-ink">
-              <time dateTime="2027-01-15/2027-01-17">{EVENT_DATES}</time>
-            </span>
-          </div>
-          <h1 className="poster-title">
-            CyberUtsav<br />
-            <span style={{ color: "var(--red)" }}>Lumbini</span>
-          </h1>
-          <p className="hero-lede">
-            A free, 3-day student hackathon in Butwal, January 15–17, 2027 — the Lumbini Provincial Chapter
-            of Nepal&apos;s biggest student hackathon. This is a selection round: winning teams go
-            straight to the Grand Finale in Kathmandu.
-            <span className="hero-org-tag">Co-organized by ButwalHacks</span>
-          </p>
-          <div className="hero-cta-row">
-            <RegisterLink placement="hero" className="atlas-button dark">
-              Register Free <Icon name="arrow" className="w-5 h-5" />
-            </RegisterLink>
-            <a href="#tracks" className="atlas-button light">
-              Explore Tracks
-            </a>
-          </div>
-          <p className="hero-status">
-            <span className="live-dot" aria-hidden="true" />
-            Registration open · Free · Takes 2 min · Lumbini World School
-          </p>
-        </div>
-
-        {/* Event ticket — at-a-glance facts */}
-        <aside className="hero-ticket" aria-label="Event at a glance">
-          <div className="hero-ticket-head">
-            <span>Admit One Team</span>
-            <span>N&deg; L01</span>
-          </div>
-          <div className="hero-ticket-body">
-            <div className="hero-ticket-row">
-              <strong>Butwal</strong>
-              <span>Venue &mdash; Lumbini World School</span>
-              <em>Tillottama-13</em>
-            </div>
-            <div className="hero-ticket-row">
-              <strong>3 Days</strong>
-              <span>Format &mdash; 13 hrs of building</span>
-              <em>Jan 15&ndash;17</em>
-            </div>
-            <div className="hero-ticket-row">
-              <strong>Team of 3</strong>
-              <span>Eligibility &mdash; Students &amp; grads</span>
-              <em>All tracks</em>
-            </div>
-          </div>
-          <div className="hero-ticket-foot">
-            <span>CyberUtsav Lumbini</span>
-            <span>Entry Free</span>
-          </div>
-        </aside>
-
-        {/* Stats strip */}
-        <div className="hero-stat-strip">
-          {[
-            { value: "6", label: "Competition tracks" },
-            { value: "150", label: "Max participants" },
-            { value: "13", label: "Hours of building" },
-            { value: "Rs. 0", label: "Registration cost" },
-          ].map((stat) => (
-            <article key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </article>
-          ))}
-        </div>
-      </header>
-
       <main id="main">
+        {/* ═══ HERO POSTER ═══ */}
+        <header className="poster-hero">
+          <span className="poster-word" aria-hidden="true">
+            UTSAV
+          </span>
+
+          <div>
+            <div className="hero-meta">
+              <span className="stamp stamp-red">Lumbini Provincial Chapter</span>
+              <span className="stamp stamp-blue">Host City: Butwal</span>
+              <span className="stamp stamp-ink">
+                <time dateTime="2027-01-15/2027-01-17">{EVENT_DATES}</time>
+              </span>
+            </div>
+            <h1 className="poster-title">
+              CyberUtsav<br />
+              <span style={{ color: "var(--red)" }}>Lumbini</span>
+            </h1>
+            <p className="hero-lede">
+              A free, 3-day student hackathon in Butwal, January 15–17, 2027 — the Lumbini Provincial Chapter
+              of Nepal&apos;s biggest student hackathon. This is a selection round: winning teams go
+              straight to the Grand Finale in Kathmandu.
+              <span className="hero-org-tag">Co-organized by ButwalHacks</span>
+            </p>
+            <div className="hero-cta-row">
+              <RegisterLink placement="hero" className="atlas-button dark">
+                Register Free <Icon name="arrow" className="w-5 h-5" />
+              </RegisterLink>
+              <a href="#tracks" className="atlas-button light">
+                Explore Tracks
+              </a>
+            </div>
+            <p className="hero-status">
+              <span className="live-dot" aria-hidden="true" />
+              Registration open, closing date not announced yet · Free · Lumbini World School
+            </p>
+          </div>
+
+          {/* Event ticket — at-a-glance facts */}
+          <aside className="hero-ticket" aria-label="Event at a glance">
+            <div className="hero-ticket-head">
+              <span>Admit One Team</span>
+              <span>N&deg; L01</span>
+            </div>
+            <div className="hero-ticket-body">
+              <div className="hero-ticket-row">
+                <strong>Butwal</strong>
+                <span>Venue &mdash; Lumbini World School</span>
+                <em>Tillottama-13</em>
+              </div>
+              <div className="hero-ticket-row">
+                <strong>3 Days</strong>
+                <span>Format &mdash; 13 hrs of building</span>
+                <em>Jan 15&ndash;17</em>
+              </div>
+              <div className="hero-ticket-row">
+                <strong>Team of 3</strong>
+                <span>Eligibility &mdash; Students &amp; grads</span>
+                <em>All tracks</em>
+              </div>
+            </div>
+            <div className="hero-ticket-foot">
+              <span>CyberUtsav Lumbini</span>
+              <span>Entry Free</span>
+            </div>
+          </aside>
+
+          {/* Stats strip */}
+          <div className="hero-stat-strip">
+            {[
+              { value: "6", label: "Competition tracks" },
+              { value: "150", label: "Max participants" },
+              { value: "13", label: "Hours of building" },
+              { value: "Rs. 0", label: "Registration cost" },
+            ].map((stat) => (
+              <article key={stat.label}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </article>
+            ))}
+          </div>
+        </header>
+
         {/* ═══ ABOUT / MANIFESTO ═══ */}
         <section id="about" className="section-pad" style={{ background: "var(--paper-2)" }} data-reveal>
           <div className="section-label">
@@ -278,7 +278,7 @@ export default function CyberUtsavLumbini() {
           </div>
           <div className="inline-cta">
             <p>
-              <strong>Found your track?</strong> Lock in your team of 3 — registration is free and takes 2 minutes.
+              <strong>Found your track?</strong> Lock in your team of 3. Registration is free.
             </p>
             <RegisterLink placement="after_tracks" className="atlas-button paper">
               Register Your Team <Icon name="arrow" className="w-4 h-4" />
@@ -612,7 +612,7 @@ export default function CyberUtsavLumbini() {
             <span className="stamp">Limited to 150 participants</span>
             <h2 id="register-title" className="poster-title">Ready to Pick Your Track?</h2>
             <p>
-              Butwal · {EVENT_DATES}. Form a team of 3 and secure your spot — registration is free and takes less than 2 minutes.
+              Butwal · {EVENT_DATES}. Form a team of 3 and have all three members&apos; details ready. Registration is free.
             </p>
           </div>
           <RegisterLink placement="final_banner" className="atlas-button paper">
