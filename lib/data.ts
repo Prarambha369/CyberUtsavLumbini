@@ -22,10 +22,11 @@ export function registerUrl(placement: string) {
 /** Short, answer-first facts. Shown on the page and reused in structured data / llms.txt. */
 export const keyFacts = [
   { label: "What", value: "Free 3-day student hackathon — Lumbini Provincial Chapter of CyberUtsav" },
-  { label: "Where", value: "Lumbini World School, Tillottama-13, Madhawaliya, Butwal, Nepal" },
+  { label: "Where", value: "Lumbini World School, Tilottama-13, Madhawaliya, Butwal, Nepal" },
   { label: "When", value: "January 15–17, 2027 (3 days)" },
-  { label: "Who", value: "High school, A-Levels students & recent graduates" },
+  { label: "Who", value: "High school, A-Level and Bachelor's students, and recent graduates" },
   { label: "Team", value: "3 members per team" },
+  { label: "Bring", value: "Your own laptop (required), charger and any hardware your project needs" },
   { label: "Cost", value: "Free — Rs. 0 registration" },
   { label: "Capacity", value: "Up to 150 participants" },
   { label: "Round", value: "Selection round: the winning team goes straight to the Grand Finale in Kathmandu" },
@@ -100,7 +101,7 @@ export const timeline = [
   {
     phase: "Phase 3",
     title: "Grand Finale",
-    description: "Winning teams from the city rounds compete at the national Grand Finale in Kathmandu.",
+    description: "Winning teams from the city rounds compete at the national Grand Finale in Kathmandu, February 19–21, 2027.",
   },
 ];
 
@@ -164,7 +165,7 @@ export const faqs = [
   {
     question: "How do I register for CyberUtsav Lumbini?",
     answer:
-      "Register online at registration.cyberutsav.com/butwal. It is free. Register as a team of 3: one team leader and two members. Have each member's name, phone number, email, school, grade and age ready.",
+      "Register online at registration.cyberutsav.com/butwal. It is free. Register as a team of 3: one team leader and two members. Have each member's name, phone number, email, school, grade and age ready. There is no fixed closing date: registration stays open until all 150 places are full.",
     register: true,
   },
   {
@@ -174,12 +175,12 @@ export const faqs = [
   {
     question: "Who can participate?",
     answer:
-      "High school students, A-Levels students, and recent graduates can participate. Every team must have exactly 3 members.",
+      "High school, A-Level and Bachelor's students can participate, and so can recent graduates. Every team must have exactly 3 members.",
   },
   {
     question: "When and where is CyberUtsav Lumbini?",
     answer:
-      "CyberUtsav Lumbini takes place January 15–17, 2027, at Lumbini World School, Tillottama-13, Madhawaliya, Butwal, Lumbini Province, Nepal.",
+      "CyberUtsav Lumbini takes place January 15–17, 2027, at Lumbini World School, Tilottama-13, Madhawaliya, Butwal, Lumbini Province, Nepal.",
   },
   {
     question: "How long is the hackathon?",
@@ -196,6 +197,14 @@ export const faqs = [
     answer: "Yes. High tea and lunch are served on all three days — lunch is served while the hackathon continues.",
   },
   {
+    question: "What should I bring?",
+    answer: "Your own laptop (required) and charger, any hardware your project needs, and your usual personal things.",
+  },
+  {
+    question: "Is there internet and power at the venue?",
+    answer: "Yes. WiFi Nepal provides the internet at the venue, and power strips are provided.",
+  },
+  {
     question: "How many participants can join?",
     answer: "CyberUtsav Lumbini is limited to a maximum of 150 participants (50 teams of 3).",
   },
@@ -207,12 +216,12 @@ export const faqs = [
   {
     question: "What do the winners get?",
     answer:
-      "This is a selection round. The winning team from Butwal goes straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round. The national CyberUtsav site lists the Kathmandu event for February 19–21, 2027.",
+      "This is a selection round. The winning team from Butwal goes straight to the CyberUtsav Grand Finale in Kathmandu. No prizes are given at this round. The Grand Finale is on February 19–21, 2027. The national organizers plan to sponsor the winning team's trip to Kathmandu, including travel and accommodation.",
   },
   {
     question: "What is not announced yet?",
     answer:
-      "The closing date for registration, travel to the Grand Finale, the dates of the online workshops, what to bring (such as a laptop), internet at the venue, and whether you can join without a full team. Email the organizers to ask.",
+      "The dates of the online workshops, and whether you can join without a full team. Email the organizers to ask.",
   },
   {
     question: "Is CyberUtsav Lumbini the same as CyberUtsav 3.0?",

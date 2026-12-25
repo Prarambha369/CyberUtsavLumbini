@@ -167,7 +167,7 @@ export default function RootLayout({
       name: "Lumbini World School",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Tillottama-13, Madhawaliya",
+        streetAddress: "Tilottama-13, Madhawaliya",
         addressLocality: "Butwal",
         addressRegion: "Lumbini Province",
         postalCode: "32903",
