@@ -167,7 +167,7 @@ export const faqs = [
   {
     question: "How do I register for CyberUtsav Lumbini?",
     answer:
-      "Register online at registration.cyberutsav.com/butwal. It is free. Register as a team of 3: one team leader and two members. Have each member's name, phone number, email, school, grade and age ready. There is no fixed closing date: registration stays open until all 150 places are full.",
+      "Register online at registration.cyberutsav.com/butwal. It is free. Register as a team of 3: one team leader and two members. Have your team name, project idea and track ready, and each member's name, phone number, email, school, grade and age. There is no fixed closing date: registration stays open until all 150 places are full.",
     register: true,
   },
   {
