@@ -585,8 +585,12 @@ export default function CyberUtsavLumbini() {
             <h2 className="poster-title" style={{ marginBottom: "24px" }}>For parents</h2>
             <p className="hero-lede" style={{ marginTop: 0 }}>
               Taking part is voluntary, and everyone under 18 needs a parent&apos;s or guardian&apos;s approval.
-              Ages 13 to 15 need a signed consent form. For ages 16 and 17, a call or message from a parent or
-              guardian is enough. Once that is done, we give the parent the phone number of the adult responsible
+              Ages 13 to 15 need a signed consent form:{" "}
+              <a href="/parent-consent-form-english.pdf" className="inline-link">Consent form in English (PDF)</a>
+              {" · "}
+              <a href="/parent-consent-form-nepali.pdf" className="inline-link" lang="ne">सहमति फारम नेपालीमा (PDF)</a>.
+              Print it, fill it in, sign it and bring it on the first day. For ages 16 and 17, a call or message
+              from a parent or guardian is enough. Once that is done, we give the parent the phone number of the adult responsible
               at the event. Questions? Write to{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="inline-link">{CONTACT_EMAIL}</a>.
             </p>
