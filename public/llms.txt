@@ -2,6 +2,8 @@
 
 > CyberUtsav Lumbini is a free, 3-day student hackathon in Butwal, Nepal, held January 15–17, 2027 — the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series. Teams of 3 compete across 6 tracks. It is a selection round: the winning team goes straight to the CyberUtsav Grand Finale in Kathmandu. Registration is open and free: https://registration.cyberutsav.com/butwal
 
+A hackathon is an event where a team builds a small project together.
+
 ## Key facts
 - **Event:** CyberUtsav Lumbini (Lumbini Provincial Chapter of CyberUtsav)
 - **Parent series:** CyberUtsav, organized by Tech Gurkha Digital Services (https://cyberutsav.com)
@@ -24,6 +26,9 @@
 
 ### How do I register?
 Register at https://registration.cyberutsav.com/butwal. It is free. Register as a team of 3. Have each member's name, phone number, email, school, grade and age ready. There is no fixed closing date: registration stays open until all 150 places are full.
+
+### What do I do after I register?
+Keep January 15–17, 2027 free and work on your idea with your team. Come to Lumbini World School on Friday, January 15: check-in opens at 09:00. Bring your own laptop and charger, and any hardware your project needs. High tea and lunch are served on all three days.
 
 ### Is it free?
 Yes. There is no registration fee.
@@ -60,10 +65,14 @@ The dates of the online workshops, and whether you can join without a full team.
 ### Is CyberUtsav Lumbini the same as CyberUtsav 3.0?
 No. CyberUtsav 3.0 is the current edition of the national series; CyberUtsav Lumbini is one provincial chapter of it — a regional selection round in Butwal whose winning team goes on to the national Grand Finale in Kathmandu.
 
+## For parents
+Taking part is voluntary, and everyone under 18 needs a parent's or guardian's approval. Ages 13 to 15 need a signed consent form. For ages 16 and 17, a call or message from a parent or guardian is enough. Once that is done, we give the parent the phone number of the adult responsible at the event. Questions? Write to contact@butwalhacks.com.
+
 ## Links
 - Website: https://cyberutsavlumbini.butwalhacks.com
 - Register: https://registration.cyberutsav.com/butwal
 - Parent series: https://cyberutsav.com
 - Co-organizer: https://butwalhacks.com
 - Source code: https://github.com/Prarambha369/CyberUtsavLumbini
-- Contact: prarambha@butwalhacks.com
+- Contact: contact@butwalhacks.com
+- Code of Conduct reports: conduct@butwalhacks.com

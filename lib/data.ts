@@ -1,6 +1,8 @@
 export const SITE_URL = "https://cyberutsavlumbini.butwalhacks.com";
 export const REGISTER_URL = "https://registration.cyberutsav.com/butwal";
-export const CONTACT_EMAIL = "prarambha@butwalhacks.com";
+export const CONTACT_EMAIL = "contact@butwalhacks.com";
+/** Code of Conduct reports only. Everything else goes to CONTACT_EMAIL. */
+export const CONDUCT_EMAIL = "conduct@butwalhacks.com";
 export const GITHUB_URL = "https://github.com/Prarambha369/Butwal-Hacks";
 
 /** Confirmed Butwal round dates (ISO for structured data, plus display text). */
@@ -167,6 +169,11 @@ export const faqs = [
     answer:
       "Register online at registration.cyberutsav.com/butwal. It is free. Register as a team of 3: one team leader and two members. Have each member's name, phone number, email, school, grade and age ready. There is no fixed closing date: registration stays open until all 150 places are full.",
     register: true,
+  },
+  {
+    question: "What do I do after I register?",
+    answer:
+      "Keep January 15–17, 2027 free and work on your idea with your team. Come to Lumbini World School on Friday, January 15: check-in opens at 9:00 AM. Bring your own laptop and charger, and any hardware your project needs. High tea and lunch are served on all three days.",
   },
   {
     question: "Is it free to participate?",

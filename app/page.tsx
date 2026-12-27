@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import ScrollReveal from "@/components/ScrollReveal";
 import Slideshow from "@/components/Slideshow";
 import StickyCta from "@/components/StickyCta";
-import { tracks, hostCityDetails, timeline, steps, faqs, team, keyFacts, dailySchedule, registerUrl, CONTACT_EMAIL, GITHUB_URL, SITE_URL, EVENT_DATES } from "@/lib/data";
+import { tracks, hostCityDetails, timeline, steps, faqs, team, keyFacts, dailySchedule, registerUrl, CONTACT_EMAIL, CONDUCT_EMAIL, GITHUB_URL, SITE_URL, EVENT_DATES } from "@/lib/data";
 
 /* ─── SVG Icon helper ─── */
 function Icon({ name, className = "w-6 h-6", style }: { name: string; className?: string; style?: React.CSSProperties }) {
@@ -108,6 +108,9 @@ export default function CyberUtsavLumbini() {
               A free, 3-day student hackathon in Butwal, January 15–17, 2027 — the Lumbini Provincial Chapter
               of Nepal&apos;s biggest student hackathon. This is a selection round: the winning team
               goes straight to the Grand Finale in Kathmandu.
+            </p>
+            <p className="hero-lede" style={{ marginTop: "14px" }}>
+              A hackathon is an event where a team builds a small project together.
               <span className="hero-org-tag">Co-organized by ButwalHacks</span>
             </p>
             <div className="hero-cta-row">
@@ -543,7 +546,7 @@ export default function CyberUtsavLumbini() {
                 </p>
                 <p>
                   Reports of violations can be made to{" "}
-                  <a href={`mailto:${CONTACT_EMAIL}?subject=Code%20of%20Conduct%20report`} className="inline-link">{CONTACT_EMAIL}</a>.
+                  <a href={`mailto:${CONDUCT_EMAIL}?subject=Code%20of%20Conduct%20report`} className="inline-link">{CONDUCT_EMAIL}</a>.
                 </p>
               </div>
               <div className="receipt">
@@ -573,6 +576,20 @@ export default function CyberUtsavLumbini() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ═══ FOR PARENTS ═══ */}
+        <section id="parents" className="section-pad" data-reveal>
+          <div style={{ maxWidth: "960px", margin: "0 auto" }}>
+            <h2 className="poster-title" style={{ marginBottom: "24px" }}>For parents</h2>
+            <p className="hero-lede" style={{ marginTop: 0 }}>
+              Taking part is voluntary, and everyone under 18 needs a parent&apos;s or guardian&apos;s approval.
+              Ages 13 to 15 need a signed consent form. For ages 16 and 17, a call or message from a parent or
+              guardian is enough. Once that is done, we give the parent the phone number of the adult responsible
+              at the event. Questions? Write to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-link">{CONTACT_EMAIL}</a>.
+            </p>
           </div>
         </section>
 
