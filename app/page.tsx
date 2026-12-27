@@ -629,7 +629,7 @@ export default function CyberUtsavLumbini() {
             <span className="stamp">Limited to 150 participants</span>
             <h2 id="register-title" className="poster-title">Ready to Pick Your Track?</h2>
             <p>
-              Butwal · {EVENT_DATES}. Form a team of 3 and have all three members&apos; details ready. Registration is free and stays open until places are full.
+              Butwal · {EVENT_DATES}. Form a team of 3, and have your team name, project idea, track and all three members&apos; details ready. Registration is free and stays open until places are full.
             </p>
           </div>
           <RegisterLink placement="final_banner" className="atlas-button paper">
