@@ -378,6 +378,7 @@ export default function CyberUtsavLumbini() {
             <a href="https://prelint.com?ref=cyberutsav-lumbini" target="_blank" rel="noopener noreferrer">
               <Image className="prelint-logo-light" src="/prelint-logo.svg" alt="Prelint" width={196} height={40} />
               <Image className="prelint-logo-dark" src="/prelint-logo-white.svg" alt="Prelint" width={196} height={40} />
+              {newTabNote}
             </a>
             <p className="sponsor-line">
               Prelint is an AI reviewer that checks every pull request against what your team decided to build.
