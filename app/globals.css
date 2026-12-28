@@ -2094,6 +2094,45 @@ button {
   min-height: 90px;
 }
 
+/* A confirmed sponsor: a plain card, not the dashed placeholder, with the
+   logo above a short line about them. */
+.sponsor-card-live {
+  gap: 18px;
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 36px 24px;
+  border-style: solid;
+}
+
+.sponsor-card-live:hover {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.sponsor-card-live a {
+  display: grid;
+  place-items: center;
+}
+
+/* Prelint's logo: the dark mark on the cream page, their white file in the
+   dark theme. Never recoloured, stretched or given effects. */
+.sponsor-card .prelint-logo-dark {
+  display: none;
+}
+
+[data-theme="dark"] .sponsor-card .prelint-logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .sponsor-card .prelint-logo-dark {
+  display: block;
+}
+
+.sponsor-card .sponsor-line {
+  max-width: 46ch;
+  font-weight: 650;
+}
+
 .sponsor-card-label {
   color: var(--muted);
   font-family: var(--font-space), "Space Grotesk", Inter, sans-serif;

@@ -374,8 +374,14 @@ export default function CyberUtsavLumbini() {
               in empowering Nepal&apos;s next generation of builders.
             </p>
           </div>
-          <div className="sponsor-card">
-            <p>Sponsors will be listed here once confirmed.</p>
+          <div className="sponsor-card sponsor-card-live">
+            <a href="https://prelint.com?ref=cyberutsav-lumbini" target="_blank" rel="noopener noreferrer">
+              <Image className="prelint-logo-light" src="/prelint-logo.svg" alt="Prelint" width={196} height={40} />
+              <Image className="prelint-logo-dark" src="/prelint-logo-white.svg" alt="Prelint" width={196} height={40} />
+            </a>
+            <p className="sponsor-line">
+              Prelint is an AI reviewer that checks every pull request against what your team decided to build.
+            </p>
           </div>
           <div style={{ textAlign: "center", marginTop: "48px" }}>
             <p style={{ color: "var(--muted)", fontWeight: 700, marginBottom: "20px" }}>
