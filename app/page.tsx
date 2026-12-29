@@ -377,6 +377,23 @@ export default function CyberUtsavLumbini() {
           <div className="sponsor-card">
             <p>Sponsors will be listed here once confirmed.</p>
           </div>
+          <div className="community-partners">
+            <h3 className="partner-group-title">Community Partners</h3>
+            <div className="partner-grid">
+              <article className="partner-card">
+                <div className="partner-logo-frame">
+                  <Image src="/partners/csitabmc.webp" alt="CSITABMC logo" width={480} height={384} />
+                </div>
+                <p className="partner-name">CSITABMC</p>
+              </article>
+              <article className="partner-card">
+                <div className="partner-logo-frame">
+                  <Image src="/partners/it-club-oxford-college.webp" alt="IT Club of Oxford College logo" width={480} height={479} />
+                </div>
+                <p className="partner-name">IT Club of Oxford College</p>
+              </article>
+            </div>
+          </div>
           <div style={{ textAlign: "center", marginTop: "48px" }}>
             <p style={{ color: "var(--muted)", fontWeight: 700, marginBottom: "20px" }}>
               Interested in sponsoring CyberUtsav Lumbini?
