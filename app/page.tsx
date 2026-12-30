@@ -407,7 +407,7 @@ export default function CyberUtsavLumbini() {
           </div>
           <div className="community-partners">
             <h3 className="partner-group-title">Community Partners</h3>
-            <div className="partner-grid">
+            <div className="partner-grid sponsor-grid">
               <article className="partner-card">
                 <div className="partner-logo-frame">
                   <Image src="/partners/csitabmc.webp" alt="CSITABMC logo" width={480} height={384} />
@@ -419,6 +419,12 @@ export default function CyberUtsavLumbini() {
                   <Image src="/partners/it-club-oxford-college.webp" alt="IT Club of Oxford College logo" width={480} height={479} />
                 </div>
                 <p className="partner-name">IT Club of Oxford College</p>
+              </article>
+              <article className="partner-card">
+                <div className="partner-logo-frame">
+                  <Image src="/partners/csitan-rupandehi.webp" alt="CSITAN Rupandehi logo" width={480} height={306} />
+                </div>
+                <p className="partner-name">CSITAN Rupandehi</p>
               </article>
             </div>
           </div>
