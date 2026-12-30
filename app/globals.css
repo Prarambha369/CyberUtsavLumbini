@@ -2158,11 +2158,6 @@ button {
   width: 100%;
 }
 
-.sponsor-wordmark {
-  align-self: center;
-  font-size: clamp(24px, 3.6vw, 34px);
-}
-
 @media (max-width: 640px) {
   .sponsor-grid .partner-card {
     width: calc((100% - var(--gap)) / 2);

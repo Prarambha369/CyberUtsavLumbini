@@ -399,8 +399,9 @@ export default function CyberUtsavLumbini() {
               ))}
               <article className="partner-card">
                 <div className="partner-logo-frame">
-                  <p className="partner-name sponsor-wordmark">iBerry</p>
+                  <Image src="/partners/iberry.webp" alt="iBerry logo" width={172} height={73} />
                 </div>
+                <p className="partner-name">iBerry</p>
               </article>
             </div>
           </div>
