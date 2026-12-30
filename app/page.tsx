@@ -38,6 +38,15 @@ const slides = [
   { src: "/Slideshow/winner5.webp", alt: "Three participants holding certificates beside the organizers" },
 ];
 
+const sponsors = [
+  { name: "Prelint", logo: "prelint.svg", width: 1913, height: 390, href: "https://prelint.com?ref=cyberutsav-lumbini" },
+  { name: "WiFi Nepal", logo: "wifi-nepal.webp", width: 640, height: 193, href: "https://wifinepal.com.np" },
+  { name: "ElevenLabs", logo: "elevenlabs.svg", width: 694, height: 90, href: "https://elevenlabs.io" },
+  { name: ".ME", logo: "dot-me.webp", width: 400, height: 400, href: "https://domain.me" },
+  { name: "Interview Cake", logo: "interview-cake.svg", width: 525, height: 90, href: "https://www.interviewcake.com" },
+  { name: "WBLab", logo: "wblab.webp", width: 112, height: 144, href: "https://wb.wiperspace.com" },
+];
+
 /** Put inside every link that opens in a new tab, so screen readers announce it. */
 const newTabNote = <span className="sr-only"> (opens in a new tab)</span>;
 
@@ -374,8 +383,26 @@ export default function CyberUtsavLumbini() {
               in empowering Nepal&apos;s next generation of builders.
             </p>
           </div>
-          <div className="sponsor-card">
-            <p>Sponsors will be listed here once confirmed.</p>
+          <div className="community-partners">
+            <h3 className="partner-group-title">Sponsors</h3>
+            <div className="partner-grid sponsor-grid">
+              {sponsors.map(({ name, logo, width, height, href }) => (
+                <article className="partner-card" key={name}>
+                  <a href={href} target="_blank" rel="sponsored noopener noreferrer">
+                    <div className="partner-logo-frame">
+                      <Image src={`/partners/${logo}`} alt={`${name} logo`} width={width} height={height} />
+                    </div>
+                    <p className="partner-name">{name}</p>
+                    {newTabNote}
+                  </a>
+                </article>
+              ))}
+              <article className="partner-card">
+                <div className="partner-logo-frame">
+                  <p className="partner-name sponsor-wordmark">iBerry</p>
+                </div>
+              </article>
+            </div>
           </div>
           <div className="community-partners">
             <h3 className="partner-group-title">Community Partners</h3>
